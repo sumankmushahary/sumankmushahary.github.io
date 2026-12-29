@@ -25,4 +25,9 @@
   };
   tabs.forEach(t => t.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', t.hash); showBook(document.getElementById(t.hash.slice(1))); }));
   addEventListener('hashchange', go); go();
+  document.querySelectorAll('button.copy').forEach(b => {
+    if (!navigator.clipboard) return;
+    b.hidden = false;
+    b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Select the link to copy it'; } setTimeout(() => { b.textContent = 'Copy link'; }, 2000); };
+  });
 }

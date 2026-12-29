@@ -13,8 +13,9 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const text = h => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const clip = (s, n = 158) => s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…';
 const drive = u => { const m = u.match(/drive\.google\.com.*?(?:\/d\/|[?&]id=)([\w-]+)/); return m ? `https://lh3.googleusercontent.com/d/${m[1]}` : u; };
-for (const f of ['research.html', 'moderate.html']) fs.rmSync(new URL('docs/' + f, import.meta.url), { force: true });
-for (const d of ['assets', 'papers']) fs.mkdirSync(new URL('docs/' + d, import.meta.url), { recursive: true });
+for (const f of ['research.html', 'moderate.html', 'papers']) fs.rmSync(new URL('docs/' + f, import.meta.url), { force: true, recursive: true });
+if (new Set(papers.map(p => p.page)).size !== papers.length) throw new Error('two papers share a page address');
+for (const d of ['assets']) fs.mkdirSync(new URL('docs/' + d, import.meta.url), { recursive: true });
 
 const themes = [
   ['fire', 'Steel in Fire: Materials and Connections'], ['fatigue', 'Fatigue Life Assessment'],
@@ -34,10 +35,24 @@ const discuss = (id, title, href, heading = 'Discussion') => {
 };
 
 const pages = [];
+// Short address with a Copy button; the button appears only once the site has an address
+const share = name => base ? `<p class="share">Link to share: <a href="${base}/${name}" target="_self">${base.replace('https://', '')}/${name}</a> <button type="button" class="copy" data-copy="${base}/${name}" hidden>Copy link</button></p>` : '';
+// Short addresses that open one theme or book, with their own title for link previews
+function shortLink(name, title, desc, target, image = 'img/suman-kumar-mushahary.jpg') {
+  write(name + '.html', `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} | ${NAME}</title>
+<meta name="description" content="${esc(desc)}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${base ? `<meta property="og:image" content="${base}/${image}">
+<link rel="canonical" href="${base}/${target.replace(/\.html.*/, '')}">` : ''}
+<meta http-equiv="refresh" content="0; url=${target}">
+</head><body><p><a href="${target}">${esc(title)}</a></p></body></html>
+`);
+}
 const splitHeader = h => { const i = h.indexOf('</header>') + 9; return [h.slice(0, i), h.slice(i)]; };
 function page({ file, title, desc, body, css = [], ld, head = '', nav = '', band = '', cls = '', index = true, image = 'img/suman-kumar-mushahary.jpg', type = 'website' }) {
   const up = file.includes('/') ? '../' : '';
-  const url = base && `${base}/${file === 'index.html' ? '' : file}`;
+  const url = base && `${base}/${file === 'index.html' ? '' : file.replace('.html', '')}`;   // GitHub Pages serves /paper10 for paper10.html
   const item = (f, t) => `<a href="${up}${f}"${nav === f ? ' aria-current="page"' : ''}>${t}</a>`;
   let html = `<!DOCTYPE html>
 <html lang="en"${cfg.look ? ` data-look="${cfg.look}"` : ''}>
@@ -88,10 +103,10 @@ for (const section of [...new Set(papers.map(p => p.type))]) {
   for (const p of list) {
     if (p.year !== year) { pubs += `${year ? '</ol>' : ''}<h4>${p.year}</h4><ol reversed start="${n}">`; year = p.year; }
     n--;
-    pubs += `\n<li>${authorsHTML(p)} (${p.year}). <a class="title" href="papers/${p.slug}.html">${esc(p.title)}.</a> <span class="venue">${esc(p.venue)}</span>${p.details ? ', ' + esc(p.details) : ''}.`
+    pubs += `\n<li>${authorsHTML(p)} (${p.year}). <a class="title" href="${p.page}.html">${esc(p.title)}.</a> <span class="venue">${esc(p.venue)}</span>${p.details ? ', ' + esc(p.details) : ''}.`
       + (p.q ? `<span class="tag">${p.q}</span>` : '') + (p.status ? ` <span class="status">(${esc(p.status)})</span>` : '')
       + (p.acc ? `<br><span class="acc">Accepted on: ${esc(p.acc)}</span>` : '') + (p.note ? `<br><span class="status">★ ${esc(p.note)}</span>` : '')
-      + `<div class="links">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">DOI</a>` : ''}${p.pdf ? `<a class="pdf" href="${esc(p.pdf)}">PDF</a>` : ''}<a href="papers/${p.slug}.html#discuss-paper-${p.slug}">Discuss</a></div></li>`;
+      + `<div class="links">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">DOI</a>` : ''}${p.pdf ? `<a class="pdf" href="${esc(p.pdf)}">PDF</a>` : ''}<a href="${p.page}.html#discuss-paper-${p.slug}">Discuss</a></div></li>`;
   }
   pubs += '</ol>';
 }
@@ -102,23 +117,24 @@ for (const p of papers) {
   const pp = (p.details || '').match(/pp\. (\d+)–(\d+)/), vol = (p.details || '').match(/Vol\. (\d+)/), iss = (p.details || '').match(/\d\((\d+)\),|Issue (\d+)/);
   const venueTag = { 'Journal Articles': 'citation_journal_title', 'Conference Papers': 'citation_conference_title', 'Book Chapters': 'citation_inbook_title' }[p.type];
   page({
-    file: `papers/${p.slug}.html`, title: `${p.title} (${p.year}) | S. K. Mushahary`, type: 'article',
+    file: `${p.page}.html`, title: `${p.title} (${p.year}) | S. K. Mushahary`, type: 'article',
     desc: clip(p.about ? text(p.about) : `${kind} by ${p.authors} (${p.year}), ${p.venue}. Details, links and discussion.`),
     head: meta('citation_title', p.title) + authorList(p).map(a => meta('citation_author', a)).join('') + meta('citation_publication_date', p.year)
       + meta(venueTag, p.venue) + meta('citation_volume', vol?.[1]) + meta('citation_issue', iss?.[1] || iss?.[2]) + meta('citation_firstpage', pp?.[1]) + meta('citation_lastpage', pp?.[2]) + meta('citation_doi', p.doi),
     ld: { '@context': 'https://schema.org', '@type': p.type === 'Book Chapters' ? 'Chapter' : 'ScholarlyArticle', headline: p.title, name: p.title, datePublished: String(p.year),
       author: authorList(p).map(a => ({ '@type': 'Person', name: a })), isPartOf: { '@type': p.type === 'Journal Articles' ? 'Periodical' : 'CreativeWork', name: p.venue }, ...(p.doi && { sameAs: 'https://doi.org/' + p.doi }) },
-    band: `<div class="in long"><p class="crumb"><a href="../index.html#publications">Publications</a></p>
+    band: `<div class="in long"><p class="crumb"><a href="index.html#publications">Publications</a></p>
 <h1>${esc(p.title)}</h1>
 <p class="p-auth">${authorsHTML(p)}</p>
 <p class="p-venue"><i>${esc(p.venue)}</i>${p.details ? ', ' + esc(p.details) : ''} (${p.year})</p>
 <p class="p-meta">${[kind, p.q, p.status, p.acc && 'Accepted on ' + p.acc].filter(Boolean).map(esc).join(' · ')}</p>
 ${p.note ? `<p class="p-note">★ ${esc(p.note)}</p>` : ''}
-${p.doi || p.pdf ? `<p class="p-links">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">Read at the publisher (DOI)</a>` : ''}${p.pdf ? `<a href="${esc(p.pdf)}">PDF</a>` : ''}</p>` : ''}</div>`,
+${p.doi || p.pdf ? `<p class="p-links">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">Read at the publisher (DOI)</a>` : ''}${p.pdf ? `<a href="${esc(p.pdf)}">PDF</a>` : ''}</p>` : ''}
+${share(p.page)}</div>`,
     body: `<main class="paper">
 ${p.about ? `<h2>About this work</h2>\n${p.about}` : ''}
-${p.theme ? `<p>Part of the theme <a href="../ideas.html#${p.theme}">${themeName[p.theme]}</a>.</p>` : ''}
-${discuss('paper-' + p.slug, p.title, `papers/${p.slug}.html`, 'Discuss this paper')}
+${p.theme ? `<p>Part of the theme <a href="ideas.html#${p.theme}">${themeName[p.theme]}</a>.</p>` : ''}
+${discuss('paper-' + p.slug, p.title, `${p.page}.html`, 'Discuss this paper')}
 </main>`
   });
 }
@@ -156,9 +172,9 @@ page({
   band: splitHeader(ideasSrc)[0],
   body: '<div class="wrap">\n' + splitHeader(ideasSrc)[1]
     .replace(/(<details id="(\w+)"[\s\S]*?<h3>The problem<\/h3>\s*)(<p class="lead">[\s\S]*?<\/p>)/g, (m, a, id, p) => figs[id] ? `${a}<div class="prob">${p}<figure>${figs[id]()}<figcaption>Schematic, not test data.</figcaption></figure></div>` : m)
-    .replace(/((?:{{PAPER:[\w-]+}} ?)+)/g, m => `<p class="papers">Paper${m.split('PAPER').length > 2 ? 's' : ''}: ${[...m.matchAll(/PAPER:([\w-]+)/g)].map(([, s]) => { const p = papers.find(x => x.slug === s); return `<a href="papers/${p.slug}.html">${esc(p.title)}</a> (${esc(p.venue)}, ${p.year})`; }).join('; ')}</p>`)
+    .replace(/((?:{{PAPER:[\w-]+}} ?)+)/g, m => `<p class="papers">Paper${m.split('PAPER').length > 2 ? 's' : ''}: ${[...m.matchAll(/PAPER:([\w-]+)/g)].map(([, s]) => { const p = papers.find(x => x.slug === s); return `<a href="${p.page}.html">${esc(p.title)}</a> (${esc(p.venue)}, ${p.year})`; }).join('; ')}</p>`)
     .replace(/{{FIGS:(\w+)}}/g, (_, key) => figures[key].length ? `<div class="figs">${figures[key].map(f => `<figure><img src="${esc(drive(f.src))}" alt="${esc(f.caption)}" loading="lazy"><figcaption>${esc(f.caption)}</figcaption></figure>`).join('')}</div>` : '')
-    .replace(/{{DISCUSS}}/g, () => { const [id, name] = themes[k++]; return discuss('idea-' + id, name, `ideas.html#${id}`, 'Discuss these ideas'); }) + '</div>'
+    .replace(/{{DISCUSS}}/g, () => { const [id, name] = themes[k++]; if (figs[id] || id === 'design') shortLink(id, name, figs[id] ? text(problem(id)) : 'Consulting practice, August Consulting Engineers', `ideas.html#${id}`); return share(id) + discuss('idea-' + id, name, `ideas.html#${id}`, 'Discuss these ideas'); }) + '</div>'
 });
 
 // ---------- books ----------
@@ -179,11 +195,14 @@ page({
 ${b.status ? `<span class="status">${esc(b.status)}</span>` : ''}${b.meta ? `<div class="meta">${esc(b.meta)}</div>` : ''}
 ${b.links.length ? `<div class="buy">${b.links.map((l, i) => `<a${i ? '' : ' class="primary"'} href="${esc(l.url)}">${esc(l.label)}</a>`).join('')}</div>` : ''}</div></div>
 <div class="desc">${b.description}</div>
+${share(b.short)}
 ${discuss('book-' + b.slug, b.title, `books.html#${b.slug}`, 'Discuss this book')}
 </article>`).join('\n')}</main>
 </div>
 <footer>Last updated: November 2026</footer></div>`
 });
+
+for (const b of books) shortLink(b.short, b.title, b.subtitle, `books.html#${b.slug}`, b.cover || undefined);
 
 // ---------- discussions ----------
 const open = discuss('open-ideas', 'Questions and new ideas', 'discussions.html', 'Questions and new ideas');

@@ -10,7 +10,8 @@ The finished site is in `docs/`. GitHub Pages serves that folder. Everything els
 | Books | `content/books.json` | `node build.mjs` |
 | Address, analytics, comments | `site.config.json` | `node build.mjs` |
 
-Keep each paper's `slug` once the site is live: it is the page address and the name of its discussion.
+Once the site is live, never change a paper's `page` (its address, such as `/paper10`) or `slug` (the name of its discussion).
+A new paper takes the next free number: `paper12`, `conference4`, `chapter3`.
 
 ## Going live (the owner does steps 1, 2 and 4 in their own accounts)
 

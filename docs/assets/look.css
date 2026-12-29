@@ -85,6 +85,10 @@ h1, h2, .sitebar .brand, .box > summary { font-family:var(--head); font-weight:v
 .tag, .links a, .c-badge { border-radius:var(--r); } .tag { background:var(--soft); color:var(--accent); } .links a { padding:3px 10px; font-size:.88rem; border-color:var(--line); } .links a.pdf { color:var(--accent); border-color:var(--line); } .links a:hover, .links a.pdf:hover { background:var(--soft); }
 .math { background:var(--soft); border:0; border-radius:var(--r); } .step { border-radius:var(--r); }
 
+/* link to share */
+.share { margin:14px 0 0 !important; font-size:.98rem !important; overflow-wrap:anywhere; } .share a { color:inherit; }
+.copy { font:600 .9rem var(--body); color:inherit; background:none; border:1px solid currentColor; border-radius:var(--r); padding:8px 12px; margin-left:6px; cursor:pointer; }
+
 /* books, papers, discussions */
 .panel { border:0; border-radius:0; padding:0; } .layout { grid-template-columns:260px 1fr; gap:40px; margin-top:0; }
 .tab { border-radius:var(--r); border:1px solid var(--line); } .tab.active { background:var(--soft); border-color:var(--accent); } .tabs .grp { text-transform:none; letter-spacing:0; font-size:.95rem; } .kind { text-transform:none; letter-spacing:0; font-size:1rem; }
