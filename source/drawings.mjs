@@ -28,6 +28,12 @@ export const figs = {
     return frame('Temperature rising and then falling during a fire', 'Time', 'Temperature',
       `<path class="f-base" d="${p(0, .38)}"/><path class="f-hot" d="${p(.38, 1)}"/><text x="86" y="122">Heating</text><text class="f-key" x="206" y="66">Cooling</text>`);
   },
+  materials: () => {
+    const down = t => 1 - .85 / (1 + Math.exp(-(t - .62) * 11)), back = t => down(1) + (.78 - down(1)) * Math.pow(1 - t, 1.5);
+    const p = f => line(range(0, 1, 40).map(t => [44 + t * 250, 148 - f(t) * 112]));
+    return frame('Steel strength falling as it heats and only partly returning as it cools', 'Temperature', 'Strength',
+      `<path class="f-base" d="${p(down)}"/><path class="f-hot" d="${p(back)}"/><text x="196" y="52">Heating</text><text class="f-key" x="62" y="122">Cooling back</text>`);
+  },
   fatigue: () => frame('Measured fatigue curve lying above the code curve', 'Number of cycles', 'Stress range',
     `<path class="f-base" d="M50 58L290 142"/><path class="f-hot" d="M50 30L290 74"/><text class="f-key" x="176" y="40">Measured</text><text x="50" y="128">Code category</text>`),
   stability: () => {                                    // Perry form, normalised: perfect column and EC3 curve a

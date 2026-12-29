@@ -25,9 +25,12 @@
   };
   tabs.forEach(t => t.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', t.hash); showBook(document.getElementById(t.hash.slice(1))); }));
   addEventListener('hashchange', go); go();
-  document.querySelectorAll('button.copy').forEach(b => {
-    if (!navigator.clipboard) return;
-    b.hidden = false;
-    b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Select the link to copy it'; } setTimeout(() => { b.textContent = 'Copy link'; }, 2000); };
-  });
+  // Link icons copy the short address; without clipboard access they simply open it
+  const said = Object.assign(document.createElement('span'), { className: 'said', role: 'status' });
+  document.querySelectorAll('a[data-copy]').forEach(a => a.addEventListener('click', async e => {
+    if (!navigator.clipboard || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); a.after(said);
+    try { await navigator.clipboard.writeText(a.href); said.textContent = 'Link copied'; } catch { location.href = a.href; return; }
+    clearTimeout(said.t); said.t = setTimeout(() => { said.textContent = ''; }, 2000);
+  }));
 }

@@ -18,9 +18,9 @@ if (new Set(papers.map(p => p.page)).size !== papers.length) throw new Error('tw
 for (const d of ['assets']) fs.mkdirSync(new URL('../' + d, import.meta.url), { recursive: true });
 
 const themes = [
-  ['fire', 'Steel in Fire: Materials and Connections'], ['fatigue', 'Fatigue Life Assessment'],
-  ['stability', 'Structural Stability: Column Buckling Without Calibration Constants'],
-  ['monitoring', 'Bridge Instrumentation and Health Monitoring'], ['design', 'Design and Retrofitting']];
+  ['fire', 'Safety of structures in natural fire'], ['materials', 'Material properties in fire'],
+  ['stability', 'Unified member capacity for any material'], ['fatigue', 'Fatigue strength of modern materials'],
+  ['monitoring', 'Service life assessment of railway infrastructure']];
 const themeName = Object.fromEntries(themes);
 
 // Every discussion on the site: id -> title and address
@@ -35,8 +35,11 @@ const discuss = (id, title, href, heading = 'Discussion') => {
 };
 
 const pages = [];
-// Short address with a Copy button; the button appears only once the site has an address
-const share = name => base ? `<p class="share">Link to share: <a href="${base}/${name}" target="_self">${base.replace('https://', '')}/${name}</a> <button type="button" class="copy" data-copy="${base}/${name}" hidden>Copy link</button></p>` : '';
+// Small icons. Each is a real link, so it also works without JavaScript; the label is read out and shown on hover
+const ICON = { link: 'M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7L12 17.7',
+  page: 'M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6' };
+const icon = (name, href, label, extra = '') => `<a class="ico" href="${href}" aria-label="${esc(label)}" title="${esc(label)}"${extra}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[name]}"/></svg></a>`;
+const share = name => base ? icon('link', `${base}/${name}`, 'Copy link to this page', ' data-copy target="_self"') : '';
 // Short addresses that open one theme or book, with their own title for link previews
 function shortLink(name, title, desc, target, image = 'img/suman-kumar-mushahary.jpg') {
   write(name + '.html', `<!DOCTYPE html>
@@ -123,17 +126,18 @@ for (const p of papers) {
       + meta(venueTag, p.venue) + meta('citation_volume', vol?.[1]) + meta('citation_issue', iss?.[1] || iss?.[2]) + meta('citation_firstpage', pp?.[1]) + meta('citation_lastpage', pp?.[2]) + meta('citation_doi', p.doi),
     ld: { '@context': 'https://schema.org', '@type': p.type === 'Book Chapters' ? 'Chapter' : 'ScholarlyArticle', headline: p.title, name: p.title, datePublished: String(p.year),
       author: authorList(p).map(a => ({ '@type': 'Person', name: a })), isPartOf: { '@type': p.type === 'Journal Articles' ? 'Periodical' : 'CreativeWork', name: p.venue }, ...(p.doi && { sameAs: 'https://doi.org/' + p.doi }) },
-    band: `<div class="in long"><p class="crumb"><a href="index.html#publications">Publications</a></p>
+    band: `<div class="in long"><p class="crumb"><a href="index.html#publications">Publications</a>${share(p.page)}</p>
 <h1>${esc(p.title)}</h1>
 <p class="p-auth">${authorsHTML(p)}</p>
 <p class="p-venue"><i>${esc(p.venue)}</i>${p.details ? ', ' + esc(p.details) : ''} (${p.year})</p>
 <p class="p-meta">${[kind, p.q, p.status, p.acc && 'Accepted on ' + p.acc].filter(Boolean).map(esc).join(' · ')}</p>
 ${p.note ? `<p class="p-note">★ ${esc(p.note)}</p>` : ''}
-${p.doi || p.pdf ? `<p class="p-links">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">Read at the publisher (DOI)</a>` : ''}${p.pdf ? `<a href="${esc(p.pdf)}">PDF</a>` : ''}</p>` : ''}
-${share(p.page)}</div>`,
-    body: `<main class="paper">
+${p.doi || p.pdf ? `<p class="p-links">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">Read at the publisher (DOI)</a>` : ''}${p.pdf ? `<a href="${esc(p.pdf)}">PDF</a>` : ''}</p>` : ''}</div>`,
+    body: `<main class="paper split">
+<div class="tell">
 ${p.about ? `<h2>About this work</h2>\n${p.about}` : ''}
-${p.theme ? `<p>Part of the theme <a href="ideas.html#${p.theme}">${themeName[p.theme]}</a>.</p>` : ''}
+${p.theme ? `<p>Part of the idea <a href="ideas.html#${p.theme}">${themeName[p.theme]}</a>.</p>` : ''}
+${p.about || p.theme ? '' : '<p>Details and links are above. Questions about this work are welcome here.</p>\n'}</div>
 ${discuss('paper-' + p.slug, p.title, `${p.page}.html`, 'Discuss this paper')}
 </main>`
   });
@@ -142,7 +146,6 @@ ${discuss('paper-' + p.slug, p.title, `${p.page}.html`, 'Discuss this paper')}
 // ---------- home ----------
 const [homeHead, homeRest] = splitHeader(read('content/home.html'));
 const ideasSrc = read('content/ideas.html');
-const shortName = { fire: 'Steel in fire', fatigue: 'Fatigue life', stability: 'Column buckling', monitoring: 'Bridge monitoring' };
 const problem = id => ideasSrc.slice(ideasSrc.indexOf(`id="${id}"`)).match(/<small>(.*?)<\/small>/)[1];
 page({
   file: 'index.html', nav: 'index.html', css: ['profile'], type: 'profile',
@@ -154,7 +157,7 @@ page({
     knowsAbout: ['Steel structures', 'Structures in fire', 'Fatigue life assessment', 'Structural stability', 'Structural health monitoring'],
     sameAs: ['https://orcid.org/0000-0001-7749-2865', 'https://scholar.google.com/citations?user=LPNoczYAAAAJ'] } },
   cls: 'home', band: homeHead + bridge(),
-  body: `<section class="themes"><div class="in"><h2>How much capacity and life does a real steel structure actually have?</h2><ul>${Object.keys(figs).map(id => `<li><a href="ideas.html#${id}">${figs[id]()}<b>${shortName[id]}</b><span>${problem(id)}</span></a></li>`).join('')}</ul></div></section>
+  body: `<section class="themes"><div class="in"><h2>How much capacity and life does a real steel structure actually have?</h2><ul>${themes.map(([id]) => `<li><a href="ideas.html#${id}">${figs[id]()}<b>${themeName[id]}</b><span>${problem(id)}</span></a></li>`).join('')}</ul></div></section>
 <div class="wrap">\n` + homeRest.replace('{{PUBS}}', () => pubs)
     .replace('{{BOOKS}}', () => books.map(b => `<div class="row"><div class="yr">${esc(b.status || b.meta.match(/\d{4}/)[0])}</div><div>
 <div class="what"><a class="title" href="books.html#${b.slug}">${esc(b.title)}</a></div>
@@ -164,18 +167,22 @@ page({
 });
 
 // ---------- research ----------
-let k = 0;
+let k = 0, now = '';
+const used = new Set();
 page({
   file: 'ideas.html', nav: 'ideas.html', css: ['research'],
-  title: `Ideas and themes: steel in fire, fatigue, stability, bridges | ${NAME}`,
-  desc: 'The problems behind the research, and how each is being solved: steel in fire, fatigue life, column buckling without calibration constants, and old railway bridges.',
+  title: `Ideas: structures in fire, member capacity, fatigue, railway bridges | ${NAME}`,
+  desc: 'Five questions behind the research and how each paper answers them: structures in natural fire, steel properties in fire, member capacity, fatigue, and railway bridge life.',
   band: splitHeader(ideasSrc)[0],
   body: '<div class="wrap">\n' + splitHeader(ideasSrc)[1]
-    .replace(/(<details id="(\w+)"[\s\S]*?<h3>The problem<\/h3>\s*)(<p class="lead">[\s\S]*?<\/p>)/g, (m, a, id, p) => figs[id] ? `${a}<div class="prob">${p}<figure>${figs[id]()}<figcaption>Schematic, not test data.</figcaption></figure></div>` : m)
-    .replace(/((?:{{PAPER:[\w-]+}} ?)+)/g, m => `<p class="papers">Paper${m.split('PAPER').length > 2 ? 's' : ''}: ${[...m.matchAll(/PAPER:([\w-]+)/g)].map(([, s]) => { const p = papers.find(x => x.slug === s); return `<a href="${p.page}.html">${esc(p.title)}</a> (${esc(p.venue)}, ${p.year})`; }).join('; ')}</p>`)
+    .replace(/<details id="(\w+)" class="box"|(<h3>How the question arose)(?=<\/h3>)|{{DRAW}}/g, (m, id, h) => { if (id) { now = id; return m; } if (h) return h + share(now); return `<figure class="draw">${figs[now]()}<figcaption>Schematic, not test data.</figcaption></figure>`; })
+    .replace(/((?:{{PAPER:[\w-]+}})+)/g, m => [...m.matchAll(/PAPER:([\w-]+)/g)].map(([, s]) => { const p = papers.find(x => x.slug === s); if (!p) throw new Error('no paper ' + s); used.add(s); return `<p class="cite"><span><i>${esc(p.venue)}</i>, ${p.year}</span>${icon('page', p.page + '.html', 'Open the paper: ' + p.title)}</p>`; }).join(''))
     .replace(/{{FIGS:(\w+)}}/g, (_, key) => figures[key].length ? `<div class="figs">${figures[key].map(f => `<figure><img src="${esc(drive(f.src))}" alt="${esc(f.caption)}" loading="lazy"><figcaption>${esc(f.caption)}</figcaption></figure>`).join('')}</div>` : '')
-    .replace(/{{DISCUSS}}/g, () => { const [id, name] = themes[k++]; if (figs[id] || id === 'design') shortLink(id, name, figs[id] ? text(problem(id)) : 'Consulting practice, August Consulting Engineers', `ideas.html#${id}`); return share(id) + discuss('idea-' + id, name, `ideas.html#${id}`, 'Discuss these ideas'); }) + '</div>'
+    .replace(/{{DISCUSS}}/g, () => { const [id, name] = themes[k++]; shortLink(id, name, text(problem(id)), `ideas.html#${id}`); return discuss('idea-' + id, name, `ideas.html#${id}`, 'Discuss this idea'); }) + '</div>'
 });
+
+for (const p of papers) if (p.theme && !used.has(p.slug)) throw new Error('not shown under any idea: ' + p.slug);
+shortLink('design', 'Design and Retrofitting', 'Consulting practice, August Consulting Engineers', 'index.html#design-and-retrofitting');
 
 // ---------- books ----------
 const bookGroups = [...new Set(books.map(b => b.group))];
@@ -191,12 +198,11 @@ page({
     `<a class="tab" href="#${b.slug}">${b.cover ? `<img class="mini" src="${esc(drive(b.cover))}" alt="">` : '<span class="mini">BOOK</span>'}<span class="t">${esc(b.title)}<span class="s">${esc(b.status || b.kind)}</span></span></a>`).join('')).join('')}</nav>
 <main>${books.map(b => `<article class="panel" id="${b.slug}">
 <div class="book"><div class="cv">${b.cover ? `<img class="cover" src="${esc(drive(b.cover))}" alt="${esc(b.title)} cover">` : `<div class="cover ph">${esc(b.title)}<small>${esc(b.subtitle)}</small></div>`}</div>
-<div><div class="kind">${esc(b.kind)}</div><h2>${esc(b.title)}</h2><div class="sub">${esc(b.subtitle)}</div><div class="by">${esc(b.by)}</div>
+<div><div class="kind">${esc(b.kind)}${share(b.short)}</div><h2>${esc(b.title)}</h2><div class="sub">${esc(b.subtitle)}</div><div class="by">${esc(b.by)}</div>
 ${b.status ? `<span class="status">${esc(b.status)}</span>` : ''}${b.meta ? `<div class="meta">${esc(b.meta)}</div>` : ''}
 ${b.links.length ? `<div class="buy">${b.links.map((l, i) => `<a${i ? '' : ' class="primary"'} href="${esc(l.url)}">${esc(l.label)}</a>`).join('')}</div>` : ''}</div></div>
-<div class="desc">${b.description}</div>
-${share(b.short)}
-${discuss('book-' + b.slug, b.title, `books.html#${b.slug}`, 'Discuss this book')}
+<div class="split"><div class="desc">${b.description}</div>
+${discuss('book-' + b.slug, b.title, `books.html#${b.slug}`, 'Discuss this book')}</div>
 </article>`).join('\n')}</main>
 </div>
 <footer>Last updated: November 2026</footer></div>`
@@ -211,9 +217,9 @@ page({
   file: 'discussions.html', nav: 'discussions.html',
   title: `Discussions on papers, books and ideas | ${NAME}`,
   desc: 'Ask questions and discuss the papers, books and research ideas of Dr Suman Kumar Mushahary, structural engineer and researcher.',
-  band: '<div class="in"><h1>Discussions</h1><p>Every paper, book and theme has its own discussion. Pick one below, or raise something new at the end of this page.</p></div>',
+  band: '<div class="in"><h1>Discussions</h1><p>Every paper, book and idea has its own discussion. Pick one below, or raise something new at the end of this page.</p></div>',
   body: `<main class="paper hub">
-<h2>Ideas and themes</h2><ul>${themes.map(t => row('idea-' + t[0])).join('')}</ul>
+<h2>Ideas</h2><ul>${themes.map(t => row('idea-' + t[0])).join('')}</ul>
 <h2>Books</h2><ul>${books.map(b => row('book-' + b.slug, b.status || b.kind)).join('')}</ul>
 <h2>Papers</h2><ul>${papers.map(p => row('paper-' + p.slug, `${p.venue}, ${p.year}`)).join('')}</ul>
 ${open}</main>`

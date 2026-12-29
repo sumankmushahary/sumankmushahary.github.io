@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ideas and themes: steel in fire, fatigue, stability, bridges | Suman Kumar Mushahary</title>
-<meta name="description" content="The problems behind the research, and how each is being solved: steel in fire, fatigue life, column buckling without calibration constants, and old railway bridges.">
+<title>Ideas: structures in fire, member capacity, fatigue, railway bridges | Suman Kumar Mushahary</title>
+<meta name="description" content="Five questions behind the research and how each paper answers them: structures in natural fire, steel properties in fire, member capacity, fatigue, and railway bridge life.">
 <meta name="author" content="Suman Kumar Mushahary">
 <link rel="canonical" href="https://sumankmushahary.github.io/ideas">
 <meta property="og:url" content="https://sumankmushahary.github.io/ideas">
 <meta property="og:image" content="https://sumankmushahary.github.io/img/suman-kumar-mushahary.jpg">
-<meta property="og:title" content="Ideas and themes: steel in fire, fatigue, stability, bridges | Suman Kumar Mushahary">
-<meta property="og:description" content="The problems behind the research, and how each is being solved: steel in fire, fatigue life, column buckling without calibration constants, and old railway bridges.">
+<meta property="og:title" content="Ideas: structures in fire, member capacity, fatigue, railway bridges | Suman Kumar Mushahary">
+<meta property="og:description" content="Five questions behind the research and how each paper answers them: structures in natural fire, steel properties in fire, member capacity, fatigue, and railway bridge life.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/research.css">
 <link rel="stylesheet" href="assets/site.css">
@@ -24,89 +24,140 @@
 <span class="menu"><a href="index.html">CV</a><a href="ideas.html" aria-current="page">Ideas &amp; Themes</a><a href="books.html">Books</a><a href="discussions.html">Discussions</a></span>
 </nav></div>
 <div class="band"><header>
-  <h1>Ideas and themes</h1>
-  <p>Experiments, analytical mechanics and field measurement, aimed at one question: how much capacity and life does a real steel structure actually have, and how far are the codes from it?</p>
-  <p>Each theme below sets out the problem, then how each part of it is being solved.</p>
+  <h1>Five questions about real steel structures</h1>
+  <p>Experiments, analytical mechanics and field measurement, aimed at one thing: how much capacity and life does a real steel structure actually have, and how far are the codes from it?</p>
+  <p>Each idea starts with how the question arose, then takes the papers one by one and shows what each of them answered.</p>
 </header></div>
 <div class="wrap">
 
 
 <details id="fire" class="box" name="sec" open>
-  <summary><span>Steel in Fire: Materials and Connections<small>Codes cover heating only, but a real fire heats <i>and</i> cools</small></span></summary>
-  <div class="body">
-    <h3>The problem</h3>
-    <div class="prob"><p class="lead">A real fire heats and then cools. Design codes such as EN 1993-1-2 give reduction factors for the heating phase only, yet connections can fail during cooling, as thermal contraction pulls on joints that are still weak.</p><figure><svg class="mini-fig" viewBox="0 0 320 180" role="img" aria-label="Temperature rising and then falling during a fire"><path class="f-axis" d="M34 12V150H308"/><text x="308" y="170" text-anchor="end">Time</text><text transform="rotate(-90 20 12)" x="20" y="12" text-anchor="end">Temperature</text><path class="f-base" d="M40 148L42.5 141.2L45 134.6L47.5 128.2L50 122.1L52.4 116.2L54.9 110.5L57.4 105.1L59.9 99.9L62.4 94.9L64.9 90.2L67.4 85.6L69.9 81.3L72.4 77.2L74.8 73.3L77.3 69.5L79.8 66L82.3 62.7L84.8 59.6L87.3 56.7L89.8 54L92.3 51.4L94.8 49.1L97.2 46.9L99.7 44.9L102.2 43L104.7 41.3L107.2 39.8L109.7 38.4L112.2 37.2L114.7 36.2L117.2 35.2L119.6 34.4L122.1 33.8L124.6 33.2L127.1 32.8L129.6 32.5L132.1 32.2L134.6 32.1L137.1 32L139.6 32"/><path class="f-hot" d="M139.6 32L143.6 35.6L147.7 39.2L151.7 42.8L155.8 46.3L159.9 49.8L163.9 53.3L168 56.8L172 60.2L176.1 63.6L180.2 67L184.2 70.4L188.3 73.7L192.4 77L196.4 80.3L200.5 83.5L204.5 86.7L208.6 89.9L212.7 93.1L216.7 96.2L220.8 99.2L224.8 102.3L228.9 105.2L233 108.2L237 111.1L241.1 114L245.1 116.8L249.2 119.5L253.3 122.2L257.3 124.9L261.4 127.5L265.5 130L269.5 132.5L273.6 134.9L277.6 137.2L281.7 139.4L285.8 141.5L289.8 143.4L293.9 145.3L297.9 146.8L302 148"/><text x="86" y="122">Heating</text><text class="f-key" x="206" y="66">Cooling</text></svg><figcaption>Schematic, not test data.</figcaption></figure></div>
+  <summary><span>Safety of structures in natural fire<small>Does a structure that survives the heating also survive the cooling?</small></span></summary>
+  <div class="body split">
+    <div class="tell">
+    <h3>How the question arose<a class="ico" href="https://sumankmushahary.github.io/fire" aria-label="Copy link to this page" title="Copy link to this page" data-copy target="_self"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7L12 17.7"/></svg></a></h3>
+    <figure class="draw"><svg class="mini-fig" viewBox="0 0 320 180" role="img" aria-label="Temperature rising and then falling during a fire"><path class="f-axis" d="M34 12V150H308"/><text x="308" y="170" text-anchor="end">Time</text><text transform="rotate(-90 20 12)" x="20" y="12" text-anchor="end">Temperature</text><path class="f-base" d="M40 148L42.5 141.2L45 134.6L47.5 128.2L50 122.1L52.4 116.2L54.9 110.5L57.4 105.1L59.9 99.9L62.4 94.9L64.9 90.2L67.4 85.6L69.9 81.3L72.4 77.2L74.8 73.3L77.3 69.5L79.8 66L82.3 62.7L84.8 59.6L87.3 56.7L89.8 54L92.3 51.4L94.8 49.1L97.2 46.9L99.7 44.9L102.2 43L104.7 41.3L107.2 39.8L109.7 38.4L112.2 37.2L114.7 36.2L117.2 35.2L119.6 34.4L122.1 33.8L124.6 33.2L127.1 32.8L129.6 32.5L132.1 32.2L134.6 32.1L137.1 32L139.6 32"/><path class="f-hot" d="M139.6 32L143.6 35.6L147.7 39.2L151.7 42.8L155.8 46.3L159.9 49.8L163.9 53.3L168 56.8L172 60.2L176.1 63.6L180.2 67L184.2 70.4L188.3 73.7L192.4 77L196.4 80.3L200.5 83.5L204.5 86.7L208.6 89.9L212.7 93.1L216.7 96.2L220.8 99.2L224.8 102.3L228.9 105.2L233 108.2L237 111.1L241.1 114L245.1 116.8L249.2 119.5L253.3 122.2L257.3 124.9L261.4 127.5L265.5 130L269.5 132.5L273.6 134.9L277.6 137.2L281.7 139.4L285.8 141.5L289.8 143.4L293.9 145.3L297.9 146.8L302 148"/><text x="86" y="122">Heating</text><text class="f-key" x="206" y="66">Cooling</text></svg><figcaption>Schematic, not test data.</figcaption></figure>
+    <p class="lead">A real fire heats and then cools. Design codes such as EN 1993-1-2 give reduction factors for the heating phase only.</p>
+    <p>Yet connections can fail during cooling, as thermal contraction pulls on joints that are still weak. So the question has two parts: what the beam does while the structure around it holds its ends, and whether the joint can carry what follows.</p>
     
-    <h3>How it is being solved</h3>
-    <p>This work tests Indian structural steel, high-strength steel, bolts and connections along the full fire path: room temperature → growth → cooling → post-fire.</p>
-    <h4>How does Indian structural steel lose and regain its strength?</h4>
-    <div class="how"><p><b>E350 structural steel</b> (IS 2062): yield strength, ultimate strength and modulus through growth, cooling and post-fire phases. Strength and stiffness are regained more slowly on cooling than they are lost on heating, and full recovery happens only if the steel was heated below about 600 °C. Stress-strain models are proposed for each phase.</p><p class="papers">Paper: <a href="paper1.html">Mechanical properties of E350 steel during heating and cooling fire</a> (Thin-Walled Structures, 2021)</p></div>
-    <h4>Is one reduction curve enough for bolts?</h4>
-    <div class="how"><p><b>Grade 10.9 high-strength bolts</b> (44 tests, tension and shear, up to 800 °C): strength follows an inverted-S curve on heating and is regained linearly down to about 400 °C on cooling. Tension and shear behave differently, so separate reduction factors are proposed in place of the single EN 1993-1-2 curve.</p><p class="papers">Paper: <a href="paper4.html">Tensile and shear strength of 10.9 grade bolts in heating and cooling fire</a> (Journal of Constructional Steel Research, 2022)</p></div>
-    <h4>What does fire leave behind in high-strength steel and its welds?</h4>
-    <div class="how"><p><b>S700 high-strength steel and butt welds:</b> post-fire ultimate strength drops 20–30% above 500 °C, and air-cooled welds lose about 30% more than water-cooled ones.</p><p class="papers">Paper: <a href="paper5.html">Mechanical properties of S700 butt-weld during and after fire</a> (Journal of Materials in Civil Engineering (ASCE), 2023)</p></div>
-    <h4>How do connections behave as they heat and cool?</h4>
-    <div class="how"><p><b>S700 T-stubs</b> (22 specimens, plus 17 coupons) in heating and cooling: about 90% of strength is regained post-fire. The failure mode at room temperature changes at elevated temperature, governed by the relative strength of plate and bolts. EC3 predicts the capacity closely, while AISC 360 is highly conservative.</p><p class="papers">Paper: <a href="paper6.html">Experimental study on S700 T-stub in heating and cooling during fire</a> (Thin-Walled Structures, 2024)</p></div>
-    <h4>How do restrained beams and tubular joints respond?</h4>
-    <div class="how"><ul><li><b>Axially restrained beams in natural fire:</b> thermo-mechanical FE analysis (Abaqus) of how end restraint changes the response through heating and cooling, leading to beam-column design equations (PhD thesis).</li><li><b>Tubular (RHS) high-strength steel T-joints</b> at elevated temperature.</li></ul><p class="papers">Paper: <a href="conference1.html">Complementing effects of axial restraints in steel beam at elevated temperature</a> (11th Structural Engineering Convention (SEC 2018), 2018)</p></div>
-    <h4>What happens to reinforcement after a fire?</h4>
-    <div class="how"><ul><li><b>Reinforcement:</b> corroded TMT rebars after fire, awarded the Brij Mohan Lal Memorial Prize (IEI, 2025).</li><li>Post-fire behaviour of rebars spliced with threaded mechanical couplers <span class="tag">Under review</span></li></ul><p class="papers">Paper: <a href="paper7.html">Mechanical performance of corroded TMT steel rebars under post-fire conditions</a> (Journal of The Institution of Engineers (India): Series A, 2024)</p></div>
-
-    <h3>Economic and societal contribution</h3>
+    <h3>How it is being answered</h3>
+    <ol class="trail">
+      <li class="step-a">
+        <div class="mark"><b>2018</b></div>
+        <div class="ans">
+          <h4>How does a beam respond when its ends are held?</h4>
+          <dl><dt>How</dt><dd>Thermo-mechanical finite element analysis (Abaqus) of axially restrained steel beams in natural fire, through heating and cooling.</dd><dt class="got">Answer</dt><dd class="got">End restraint changes the response of the beam. The work led to beam-column design equations (PhD thesis).</dd></dl>
+          <p class="cite"><span><i>11th Structural Engineering Convention (SEC 2018)</i>, 2018</span><a class="ico" href="conference1.html" aria-label="Open the paper: Complementing effects of axial restraints in steel beam at elevated temperature" title="Open the paper: Complementing effects of axial restraints in steel beam at elevated temperature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg></a></p>
+        </div>
+      </li>
+      <li class="step-a">
+        <div class="mark"><b>2024</b></div>
+        <div class="ans">
+          <h4>How do connections behave as they heat and then cool?</h4>
+          <dl><dt>How</dt><dd>22 T-stub specimens in S700 high-strength steel, with 17 coupons, tested in heating and cooling.</dd><dt class="got">Answer</dt><dd class="got">About <b>90% of strength is regained</b> post-fire. The failure mode at room temperature changes at elevated temperature, governed by the relative strength of plate and bolts. EC3 predicts the capacity closely, while AISC 360 is highly conservative.</dd></dl>
+          <p class="cite"><span><i>Thin-Walled Structures</i>, 2024</span><a class="ico" href="paper6.html" aria-label="Open the paper: Experimental study on S700 T-stub in heating and cooling during fire" title="Open the paper: Experimental study on S700 T-stub in heating and cooling during fire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg></a></p>
+        </div>
+      </li>
+      <li class="step-a">
+        <div class="mark"><b>Also</b></div>
+        <div class="ans">
+          <h4>And tubular joints?</h4>
+          <dl><dt>How</dt><dd>Tubular (RHS) high-strength steel T-joints studied at elevated temperature.</dd></dl>
+          
+        </div>
+      </li>
+    </ol>
+    <h3>What it changes</h3>
     <ul>
-      <li><b>First heating-and-cooling fire data for Indian structural steel</b> and its connections, in a form that can go directly into design codes.</li>
-      <li>Enables <b>performance-based fire design</b> on the actual properties of Indian steel, instead of borrowed foreign data and blanket conservatism. The result is leaner members and less applied fire protection, at the same level of safety.</li>
       <li>Understanding the <b>cooling phase</b> tells engineers how long a structure stays safe after the fire peaks. This supports timely evacuation and safer decisions for firefighters entering a cooling building.</li>
     </ul>
-    <p class="share">Link to share: <a href="https://sumankmushahary.github.io/fire" target="_self">sumankmushahary.github.io/fire</a> <button type="button" class="copy" data-copy="https://sumankmushahary.github.io/fire" hidden>Copy link</button></p><section class="disc" id="discuss-idea-fire" data-thread="idea-fire">
-<h2 class="disc-h">Discuss these ideas</h2>
+    </div>
+    <section class="disc" id="discuss-idea-fire" data-thread="idea-fire">
+<h2 class="disc-h">Discuss this idea</h2>
 <div class="disc-app"><p class="disc-note">Comments need JavaScript to load.</p></div>
 </section>
   </div>
 </details>
-<details id="fatigue" class="box" name="sec">
-  <summary><span>Fatigue Life Assessment<small>No validated fatigue curves existed for the steels now entering Indian infrastructure</small></span></summary>
-  <div class="body">
-    <h3>The problem</h3>
-    <div class="prob"><p class="lead">Fatigue design runs on S-N curves, N = 2×10<sup>6</sup> (Δσ<sub>C</sub>/Δσ)<sup>m</sup>. The EN 1993-1-9 detail categories were calibrated mostly on carbon and low-alloy steels. For the stainless and high-strength grades now entering Indian infrastructure (marine, coastal and railway structures), no validated curves existed.</p><figure><svg class="mini-fig" viewBox="0 0 320 180" role="img" aria-label="Measured fatigue curve lying above the code curve"><path class="f-axis" d="M34 12V150H308"/><text x="308" y="170" text-anchor="end">Number of cycles</text><text transform="rotate(-90 20 12)" x="20" y="12" text-anchor="end">Stress range</text><path class="f-base" d="M50 58L290 142"/><path class="f-hot" d="M50 30L290 74"/><text class="f-key" x="176" y="40">Measured</text><text x="50" y="128">Code category</text></svg><figcaption>Schematic, not test data.</figcaption></figure></div>
+<details id="materials" class="box" name="sec">
+  <summary><span>Material properties in fire<small>How much strength does steel lose in a fire, and how much comes back?</small></span></summary>
+  <div class="body split">
+    <div class="tell">
+    <h3>How the question arose<a class="ico" href="https://sumankmushahary.github.io/materials" aria-label="Copy link to this page" title="Copy link to this page" data-copy target="_self"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7L12 17.7"/></svg></a></h3>
+    <figure class="draw"><svg class="mini-fig" viewBox="0 0 320 180" role="img" aria-label="Steel strength falling as it heats and only partly returning as it cools"><path class="f-axis" d="M34 12V150H308"/><text x="308" y="170" text-anchor="end">Temperature</text><text transform="rotate(-90 20 12)" x="20" y="12" text-anchor="end">Strength</text><path class="f-base" d="M44 36.1L50.3 36.1L56.5 36.2L62.8 36.2L69 36.3L75.3 36.4L81.5 36.5L87.8 36.7L94 36.9L100.3 37.2L106.5 37.6L112.8 38.1L119 38.7L125.3 39.6L131.5 40.6L137.8 42L144 43.8L150.3 46L156.5 48.7L162.8 52.1L169 56.1L175.3 60.8L181.5 66.1L187.8 72.1L194 78.4L200.3 84.9L206.5 91.4L212.8 97.6L219 103.3L225.3 108.4L231.5 112.8L237.8 116.6L244 119.7L250.3 122.2L256.5 124.2L262.8 125.8L269 127L275.3 128L281.5 128.7L287.8 129.3L294 129.8"/><path class="f-hot" d="M44 60.6L50.3 63.2L56.5 65.8L62.8 68.3L69 70.7L75.3 73.2L81.5 75.6L87.8 78L94 80.3L100.3 82.6L106.5 84.9L112.8 87.1L119 89.3L125.3 91.4L131.5 93.5L137.8 95.6L144 97.6L150.3 99.6L156.5 101.6L162.8 103.5L169 105.3L175.3 107.1L181.5 108.9L187.8 110.6L194 112.3L200.3 113.9L206.5 115.5L212.8 117L219 118.4L225.3 119.8L231.5 121.1L237.8 122.4L244 123.6L250.3 124.7L256.5 125.7L262.8 126.7L269 127.6L275.3 128.3L281.5 129L287.8 129.5L294 129.8"/><text x="196" y="52">Heating</text><text class="f-key" x="62" y="122">Cooling back</text></svg><figcaption>Schematic, not test data.</figcaption></figure>
+    <p class="lead">Every fire design starts from the strength the material has left. The codes give that for heating, not for the cooling that follows.</p>
+    <p>Indian structural steel had no heating-and-cooling data of its own, so design leaned on borrowed foreign data. The work follows each material along the full fire path: room temperature → growth → cooling → post-fire.</p>
     
-    <h3>How it is being solved</h3>
-    <p>This work produces them in code-ready format, at 97.7% survival probability.</p>
-    <h4>What fatigue strength can AISI 201 stainless steel be designed for?</h4>
-    <div class="how"><p><b>AISI 201 austenitic stainless steel:</b> base-metal fatigue strength Δσ<sub>C</sub> = 286 MPa, 79% above the EC3 category of 160 MPa. TIG butt welds (ground flush) reach 224 MPa, about twice the EC3 category of 112 MPa. The measured crack growth rate (Paris law), however, is faster than the BS 7910 reference, so generic constants are <b>unconservative</b> for fitness-for-service checks, and a grade-specific curve is proposed.</p><p class="papers">Paper: <a href="paper8.html">Fatigue design parameters for AISI 201 austenitic stainless steel and welded connections</a> (Journal of Constructional Steel Research, 2026)</p></div>
-    <h4>Does a stronger steel have a higher fatigue strength?</h4>
-    <div class="how"><p><b>IRS-350CR and IRS-450CR martensitic stainless steel:</b> fatigue strengths of 270 and 279 MPa, within about 3% of each other despite a 41% difference in proof strength. Fatigue strength does not scale with static strength.</p><p class="papers">Paper: <a href="paper9.html">Fatigue properties of IRS-350CR and IRS-450CR stainless steel for infrastructure applications</a> (Journal of Materials in Civil Engineering (ASCE), 2026)</p></div>
-    <h4>How does life change with the stress range?</h4>
-    <div class="how"><p><b>Slopes:</b> measured m = 4.7–7.2, against m = 3 in EC3. Damage builds up quickly at high stress ranges, while life at moderate and low ranges is far longer than EC3 predicts.</p></div>
-    <h4>How long do S700 weldments last, and what does a fire in service do?</h4>
-    <div class="how"><p><b>S700 high-strength steel:</b> weldments, and fatigue life after a fire event during service.</p><p class="papers">Papers: <a href="chapter1.html">Fatigue life assessment of high-strength steel S700 weldment</a> (Recent Developments in Structural Engineering, Volume 1, 2024); <a href="conference3.html">Fatigue life evaluation of S700 steel after fire event during service</a> (13th International Conference on Advances in Steel-Concrete Composite Structures (ASCCS 2024), 2024)</p></div>
-    <h4>What if a bridge already carrying fatigue damage is exposed to fire?</h4>
-    <div class="how"><p>Bridge members that have already accumulated fatigue damage in service may then be exposed to fire, a sequence that current codes and post-fire assessment practice do not address. A three-part damage framework separates pre-fire mechanical damage, fire-induced damage and post-fire mechanical damage, extending Miner's rule to sequential thermo-mechanical loading in Eurocode 3 fatigue terms. Tests on S700MC covered four fire temperatures, four pre-damage levels and four stress ranges. Fire-induced damage turned out to depend <b>non-monotonically</b> on the existing damage state, so post-fire assessment based on undamaged (virgin) specimens may be <b>unconservative</b> for bridges that have already seen years of traffic.</p><p class="papers">Paper: <a href="paper11.html">Post-fire residual fatigue life of S700 HSS subjected to prior fatigue damage</a> (Fire Safety Journal, 2026)</p></div>
-    <h4>How much life is left in existing Indian bridges? (industry work)</h4>
-    <div class="how"><p>Field testing and evaluation of in-service steel railway bridges, many over a century old, to estimate how much fatigue life remains (see <a href="#monitoring">Bridge Instrumentation and Health Monitoring</a>).</p></div>
-
-    <h3>Economic and societal contribution</h3>
+    <h3>How it is being answered</h3>
+    <ol class="trail">
+      <li class="step-a">
+        <div class="mark"><b>2021</b><span>E350 steel</span></div>
+        <div class="ans">
+          <h4>How does Indian structural steel lose and regain its strength?</h4>
+          <dl><dt>How</dt><dd>Yield strength, ultimate strength and modulus of E350 steel (IS 2062) through the growth, cooling and post-fire phases.</dd><dt class="got">Answer</dt><dd class="got">Strength and stiffness are regained <b>more slowly on cooling</b> than they are lost on heating. Full recovery happens only if the steel was heated below about <b>600 °C</b>. Stress-strain models are proposed for each phase.</dd></dl>
+          <p class="cite"><span><i>Thin-Walled Structures</i>, 2021</span><a class="ico" href="paper1.html" aria-label="Open the paper: Mechanical properties of E350 steel during heating and cooling fire" title="Open the paper: Mechanical properties of E350 steel during heating and cooling fire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg></a></p>
+        </div>
+      </li>
+      <li class="step-a">
+        <div class="mark"><b>2022</b><span>10.9 bolts</span></div>
+        <div class="ans">
+          <h4>Is one reduction curve enough for bolts?</h4>
+          <dl><dt>How</dt><dd>44 tests on grade 10.9 high-strength bolts, in tension and in shear, up to 800 °C.</dd><dt class="got">Answer</dt><dd class="got"><b>No.</b> Tension and shear behave differently, so separate reduction factors are proposed in place of the single EN 1993-1-2 curve. Strength follows an inverted-S curve on heating and is regained linearly down to about 400 °C on cooling.</dd></dl>
+          <p class="cite"><span><i>Journal of Constructional Steel Research</i>, 2022</span><a class="ico" href="paper4.html" aria-label="Open the paper: Tensile and shear strength of 10.9 grade bolts in heating and cooling fire" title="Open the paper: Tensile and shear strength of 10.9 grade bolts in heating and cooling fire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg></a></p>
+        </div>
+      </li>
+      <li class="step-a">
+        <div class="mark"><b>2023</b><span>S700 and welds</span></div>
+        <div class="ans">
+          <h4>What does fire leave behind in high-strength steel and its welds?</h4>
+          <dl><dt>How</dt><dd>S700 steel and butt welds, during and after fire, with air and water cooling.</dd><dt class="got">Answer</dt><dd class="got">Post-fire ultimate strength drops <b>20–30%</b> above 500 °C, and air-cooled welds lose about 30% more than water-cooled ones.</dd></dl>
+          <p class="cite"><span><i>Journal of Materials in Civil Engineering (ASCE)</i>, 2023</span><a class="ico" href="paper5.html" aria-label="Open the paper: Mechanical properties of S700 butt-weld during and after fire" title="Open the paper: Mechanical properties of S700 butt-weld during and after fire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg></a></p>
+        </div>
+      </li>
+      <li class="step-a">
+        <div class="mark"><b>2024</b><span>Rebars</span></div>
+        <div class="ans">
+          <h4>What happens to corroded reinforcement after a fire?</h4>
+          <dl><dt>How</dt><dd>Corroded TMT rebars under post-fire conditions. Awarded the Brij Mohan Lal Memorial Prize (IEI, 2025).</dd></dl>
+          <p class="cite"><span><i>Journal of The Institution of Engineers (India): Series A</i>, 2024</span><a class="ico" href="paper7.html" aria-label="Open the paper: Mechanical performance of corroded TMT steel rebars under post-fire conditions" title="Open the paper: Mechanical performance of corroded TMT steel rebars under post-fire conditions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg></a></p><p class="cite"><span><i>International Conference on Corrosion and Coatings (i3C)</i>, 2022</span><a class="ico" href="conference2.html" aria-label="Open the paper: Mechanical performance of corroded TMT steel rebars under post-fire conditions" title="Open the paper: Mechanical performance of corroded TMT steel rebars under post-fire conditions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg></a></p>
+        </div>
+      </li>
+      <li class="step-a">
+        <div class="mark"><b>Next</b><span>Couplers</span></div>
+        <div class="ans">
+          <h4>And rebars joined by couplers? <span class="tag">Under review</span></h4>
+          <dl><dt>How</dt><dd>Post-fire behaviour of rebars spliced with threaded mechanical couplers.</dd></dl>
+          
+        </div>
+      </li>
+    </ol>
+    <h3>What it changes</h3>
     <ul>
-      <li>Code-ready S-N curves make it possible to <b>use new, corrosion-resistant stainless steels in construction</b>, since a material cannot be specified without a design curve.</li>
-      <li>Longer-lasting, low-maintenance materials in bridges and coastal structures mean <b>more sustainable construction</b>, with fewer repairs and replacements over the life of the structure.</li>
-      <li>Measured fatigue strengths of 1.8–2× the EC3 categories show <b>how much material is being over-designed</b> today, and how much can be saved with grade-specific curves.</li>
+      <li><b>First heating-and-cooling fire data for Indian structural steel</b> and its connections, in a form that can go directly into design codes.</li>
+      <li>Enables <b>performance-based fire design</b> on the actual properties of Indian steel, instead of borrowed foreign data and blanket conservatism. The result is leaner members and less applied fire protection, at the same level of safety.</li>
     </ul>
-    <p class="share">Link to share: <a href="https://sumankmushahary.github.io/fatigue" target="_self">sumankmushahary.github.io/fatigue</a> <button type="button" class="copy" data-copy="https://sumankmushahary.github.io/fatigue" hidden>Copy link</button></p><section class="disc" id="discuss-idea-fatigue" data-thread="idea-fatigue">
-<h2 class="disc-h">Discuss these ideas</h2>
+    </div>
+    <section class="disc" id="discuss-idea-materials" data-thread="idea-materials">
+<h2 class="disc-h">Discuss this idea</h2>
 <div class="disc-app"><p class="disc-note">Comments need JavaScript to load.</p></div>
 </section>
   </div>
 </details>
 <details id="stability" class="box" name="sec">
-  <summary><span>Structural Stability: Column Buckling Without Calibration Constants<small>Every major steel code relies on a constant fitted to column tests</small></span></summary>
-  <div class="body">
-    <h3>The problem</h3>
-    <div class="prob"><p class="lead">Every major steel code (EN 1993-1-1, IS 800, AISC 360, AS 4100) predicts column strength with a column curve whose shape is set by a constant fitted to column tests: <i>α</i>, <i>α<sub>b</sub></i>, or 0.658/0.877. The mechanics behind it goes back to Ayrton and Perry (1886). Their derivation linearised the second-order amplification, the error showed up against tests, and Robertson replaced the physical imperfection with a calibrated factor. Every new material since then has needed years of column testing to re-fit that constant.</p><figure><svg class="mini-fig" viewBox="0 0 320 180" role="img" aria-label="Column strength falling with slenderness, for a perfect and a real column"><path class="f-axis" d="M34 12V150H308"/><text x="308" y="170" text-anchor="end">Slenderness</text><text transform="rotate(-90 20 12)" x="20" y="12" text-anchor="end">Strength</text><path class="f-base" d="M40 36L171 36L175.4 43.1L179.7 49.6L184.1 55.4L188.5 60.8L192.8 65.7L197.2 70.2L201.6 74.4L205.9 78.2L210.3 81.7L214.7 85L219 88L223.4 90.9L227.8 93.5L232.1 95.9L236.5 98.2L240.9 100.4L245.2 102.4L249.6 104.3L254 106L258.3 107.7L262.7 109.2L267.1 110.7L271.4 112.1L275.8 113.4L280.2 114.7L284.5 115.9L288.9 117L293.3 118L297.6 119L302 120"/><path class="f-hot" d="M46.5 36L50.8 36L55.1 36L59.3 36L63.6 36L67.8 36.3L72.1 37.1L76.4 37.9L80.6 38.8L84.9 39.7L89.1 40.6L93.4 41.5L97.6 42.5L101.9 43.5L106.2 44.7L110.4 45.8L114.7 47.1L118.9 48.4L123.2 49.9L127.4 51.4L131.7 53.1L136 54.8L140.2 56.7L144.5 58.7L148.7 60.9L153 63.1L157.2 65.4L161.5 67.9L165.8 70.3L170 72.9L174.3 75.4L178.5 78L182.8 80.5L187 83L191.3 85.4L195.6 87.8L199.8 90L204.1 92.2L208.3 94.4L212.6 96.4L216.9 98.4L221.1 100.2L225.4 102L229.6 103.7L233.9 105.3L238.1 106.9L242.4 108.3L246.7 109.7L250.9 111.1L255.2 112.4L259.4 113.6L263.7 114.7L267.9 115.8L272.2 116.9L276.5 117.9L280.7 118.8L285 119.8L289.2 120.6L293.5 121.5L297.7 122.3L302 123"/><text x="182" y="42">Perfect column</text><text class="f-key" x="72" y="104">Real column</text></svg><figcaption>Schematic, not test data.</figcaption></figure></div>
+  <summary><span>Unified member capacity for any material<small>Can one equation give column strength without a constant fitted to tests?</small></span></summary>
+  <div class="body split">
+    <div class="tell">
+    <h3>How the question arose<a class="ico" href="https://sumankmushahary.github.io/stability" aria-label="Copy link to this page" title="Copy link to this page" data-copy target="_self"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7L12 17.7"/></svg></a></h3>
+    <figure class="draw"><svg class="mini-fig" viewBox="0 0 320 180" role="img" aria-label="Column strength falling with slenderness, for a perfect and a real column"><path class="f-axis" d="M34 12V150H308"/><text x="308" y="170" text-anchor="end">Slenderness</text><text transform="rotate(-90 20 12)" x="20" y="12" text-anchor="end">Strength</text><path class="f-base" d="M40 36L171 36L175.4 43.1L179.7 49.6L184.1 55.4L188.5 60.8L192.8 65.7L197.2 70.2L201.6 74.4L205.9 78.2L210.3 81.7L214.7 85L219 88L223.4 90.9L227.8 93.5L232.1 95.9L236.5 98.2L240.9 100.4L245.2 102.4L249.6 104.3L254 106L258.3 107.7L262.7 109.2L267.1 110.7L271.4 112.1L275.8 113.4L280.2 114.7L284.5 115.9L288.9 117L293.3 118L297.6 119L302 120"/><path class="f-hot" d="M46.5 36L50.8 36L55.1 36L59.3 36L63.6 36L67.8 36.3L72.1 37.1L76.4 37.9L80.6 38.8L84.9 39.7L89.1 40.6L93.4 41.5L97.6 42.5L101.9 43.5L106.2 44.7L110.4 45.8L114.7 47.1L118.9 48.4L123.2 49.9L127.4 51.4L131.7 53.1L136 54.8L140.2 56.7L144.5 58.7L148.7 60.9L153 63.1L157.2 65.4L161.5 67.9L165.8 70.3L170 72.9L174.3 75.4L178.5 78L182.8 80.5L187 83L191.3 85.4L195.6 87.8L199.8 90L204.1 92.2L208.3 94.4L212.6 96.4L216.9 98.4L221.1 100.2L225.4 102L229.6 103.7L233.9 105.3L238.1 106.9L242.4 108.3L246.7 109.7L250.9 111.1L255.2 112.4L259.4 113.6L263.7 114.7L267.9 115.8L272.2 116.9L276.5 117.9L280.7 118.8L285 119.8L289.2 120.6L293.5 121.5L297.7 122.3L302 123"/><text x="182" y="42">Perfect column</text><text class="f-key" x="72" y="104">Real column</text></svg><figcaption>Schematic, not test data.</figcaption></figure>
+    <p class="lead">Every major steel code (EN 1993-1-1, IS 800, AISC 360, AS 4100) predicts column strength with a curve whose shape is set by a constant fitted to column tests: <i>α</i>, <i>α<sub>b</sub></i>, or 0.658/0.877.</p>
+    <p>The mechanics behind it goes back to Ayrton and Perry (1886). Their derivation linearised the second-order amplification, the error showed up against tests, and Robertson replaced the physical imperfection with a calibrated factor. Every new material since then has needed years of column testing to re-fit that constant.</p>
     
-    <h3>How it is being solved</h3>
-    <p>The GE framework removes the fitted constant. It keeps the second-order amplification <b>exact</b>, carries geometric imperfection and residual stress as <b>measurable physical inputs</b>, and needs only four coupon properties: <i>E</i>, <i>f<sub>y</sub></i>, <i>f<sub>u</sub></i> and <i>ε<sub>u</sub></i>. It has been validated against 296 flexural buckling tests on carbon steel, high-strength steel and austenitic, ferritic and lean duplex stainless steel, and it reproduces the EC3, IS 800, AISC 360 and AS 4100 column curves to within 2%.</p>
-    <h4>Can column strength be derived without a fitted constant?</h4>
-    <div class="how"><p>Yes, with the Geometric Equilibrium (GE) framework.</p>
+    <h3>How it is being answered</h3>
+    <ol class="trail">
+      <li class="step-a">
+        <div class="mark"><b>GE-1</b><span>2026</span></div>
+        <div class="ans">
+          <h4>Can column strength be derived without a fitted constant?</h4>
+          <dl><dt>How</dt><dd>The Geometric Equilibrium (GE) framework keeps the second-order amplification <b>exact</b> and carries geometric imperfection and residual stress as <b>measurable physical inputs</b>. It needs only four coupon properties: <i>E</i>, <i>f<sub>y</sub></i>, <i>f<sub>u</sub></i> and <i>ε<sub>u</sub></i>.</dd><dt class="got">Answer</dt><dd class="got"><b>Yes.</b> It has been validated against <b>296 flexural buckling tests</b> on carbon steel, high-strength steel and austenitic, ferritic and lean duplex stainless steel. It reproduces the EC3, IS 800, AISC 360 and AS 4100 column curves to within 2%, so the code curves come out as special cases.</dd></dl>
 <details class="deriv"><summary>The derivation in five steps</summary>
 <div class="math">
       <div class="lbl"><span class="step">1</span>Residual stress becomes an equivalent bow, added to the geometric imperfection</div>
@@ -173,9 +224,8 @@
       </math>
       <div class="note">Elastic, gradual-yielding (stainless steels) and strain-hardening zones each use Eq. 4 with their own modulus. The column curve passes smoothly from elastic to inelastic behaviour, and its upper limit is set by the material's f<sub>u</sub>/f<sub>y</sub>.</div>
     </div>
-</details><p class="papers">Paper: <a href="paper10.html">Development and validation of the geometric equilibrium framework for metallic column buckling</a> (Thin-Walled Structures, 2026)</p></div>
-    <h4>What do the code constants really stand for?</h4>
-    <div class="how"><p>The code column curves come out as special cases.</p>
+</details>
+<details class="deriv"><summary>What the code constants really stand for</summary>
 <table class="cmp">
       <tr><th>Code curve</th><th>Fitted constant</th><th>Equivalent GE inputs (δ<sub>0</sub>, σ<sub>r</sub>/f<sub>y</sub>)</th></tr>
       <tr><td>EC3 curve a<sub>0</sub></td><td class="n">α = 0.13</td><td class="n">L<sub>e</sub>/1060, 0.00</td></tr>
@@ -184,46 +234,124 @@
       <tr><td>AISC 360-22 (compact)</td><td class="n">0.658 / 0.877</td><td class="n">L<sub>e</sub>/640, 0.00</td></tr>
       <tr><td>AS 4100, cold-formed hollow</td><td class="n">α<sub>b</sub> = 0.5</td><td class="n">L<sub>e</sub>/400, 0.00</td></tr>
     </table>
-    <p style="font-size:.88rem;color:var(--muted)">Best-fit over λ̄ = 0.2–2.0 for a 150 × 150 × 8 CF RHS, f<sub>y</sub> = 250 MPa. Each code constant is shown to be one combination of imperfection and residual stress, which the GE framework keeps separate.</p></div>
-    <h4>What about stocky sections?</h4>
-    <div class="how"><p><b>GE-2, the inelastic extension</b> <span class="tag">Under review</span>: for stocky hollow sections, where local plate buckling and strain hardening govern, the section resistance is obtained directly from the material stress–strain curve, without the material-specific constants of current methods. This extends the column curve into the stocky range, where strain hardening adds capacity that EN 1993 ignores.</p></div>
-
-    <h3>Economic and societal contribution</h3>
+<p class="fine">Best-fit over λ̄ = 0.2–2.0 for a 150 × 150 × 8 CF RHS, f<sub>y</sub> = 250 MPa. Each code constant is shown to be one combination of imperfection and residual stress, which the GE framework keeps separate.</p>
+</details>
+          <p class="cite"><span><i>Thin-Walled Structures</i>, 2026</span><a class="ico" href="paper10.html" aria-label="Open the paper: Development and validation of the geometric equilibrium framework for metallic column buckling" title="Open the paper: Development and validation of the geometric equilibrium framework for metallic column buckling"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg></a></p>
+        </div>
+      </li>
+      <li class="step-a">
+        <div class="mark"><b>GE-2</b><span>Inelastic extension</span></div>
+        <div class="ans">
+          <h4>What about stocky sections? <span class="tag">Under review</span></h4>
+          <dl><dt>How</dt><dd>Stocky hollow sections, where local plate buckling and strain hardening govern. The section resistance is obtained directly from the material stress–strain curve, without the material-specific constants of current methods.</dd><dt class="got">Answer</dt><dd class="got">The column curve extends into the stocky range, where strain hardening adds capacity that EN 1993 ignores.</dd></dl>
+          
+        </div>
+      </li>
+    </ol>
+    <h3>What it changes</h3>
     <ul>
       <li>Column strength is predicted from <b>basic coupon tests and imperfection measurements</b>, instead of large column-testing programmes. This can <b>cut short the decade-long route</b> by which each new material has reached the design codes.</li>
       <li>A steel or alloy <b>manufacturer can now bring a new material to market with a ready design curve</b>, pending confirmatory verification for wider acceptance, instead of waiting years for independent column testing.</li>
       <li>The inelastic extension <span class="tag">Under review</span> captures the strength reserve of stocky columns from strain hardening, which allows <b>lighter sections</b>.</li>
     </ul>
-    <p class="share">Link to share: <a href="https://sumankmushahary.github.io/stability" target="_self">sumankmushahary.github.io/stability</a> <button type="button" class="copy" data-copy="https://sumankmushahary.github.io/stability" hidden>Copy link</button></p><section class="disc" id="discuss-idea-stability" data-thread="idea-stability">
-<h2 class="disc-h">Discuss these ideas</h2>
+    </div>
+    <section class="disc" id="discuss-idea-stability" data-thread="idea-stability">
+<h2 class="disc-h">Discuss this idea</h2>
+<div class="disc-app"><p class="disc-note">Comments need JavaScript to load.</p></div>
+</section>
+  </div>
+</details>
+<details id="fatigue" class="box" name="sec">
+  <summary><span>Fatigue strength of modern materials<small>Do fatigue curves made for carbon steel fit the steels being used now?</small></span></summary>
+  <div class="body split">
+    <div class="tell">
+    <h3>How the question arose<a class="ico" href="https://sumankmushahary.github.io/fatigue" aria-label="Copy link to this page" title="Copy link to this page" data-copy target="_self"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7L12 17.7"/></svg></a></h3>
+    <figure class="draw"><svg class="mini-fig" viewBox="0 0 320 180" role="img" aria-label="Measured fatigue curve lying above the code curve"><path class="f-axis" d="M34 12V150H308"/><text x="308" y="170" text-anchor="end">Number of cycles</text><text transform="rotate(-90 20 12)" x="20" y="12" text-anchor="end">Stress range</text><path class="f-base" d="M50 58L290 142"/><path class="f-hot" d="M50 30L290 74"/><text class="f-key" x="176" y="40">Measured</text><text x="50" y="128">Code category</text></svg><figcaption>Schematic, not test data.</figcaption></figure>
+    <p class="lead">Fatigue design runs on S-N curves, N = 2×10<sup>6</sup> (Δσ<sub>C</sub>/Δσ)<sup>m</sup>. The EN 1993-1-9 detail categories were calibrated mostly on carbon and low-alloy steels.</p>
+    <p>For the stainless and high-strength grades now entering Indian infrastructure (marine, coastal and railway structures), no validated curves existed. This work produces them in code-ready format, at 97.7% survival probability. Measured slopes are m = 4.7–7.2, against m = 3 in EC3: damage builds up quickly at high stress ranges, while life at moderate and low ranges is far longer than EC3 predicts.</p>
+    
+    <h3>How it is being answered</h3>
+    <ol class="trail">
+      <li class="step-a">
+        <div class="mark"><b>2026</b><span>AISI 201</span></div>
+        <div class="ans">
+          <h4>What fatigue strength can AISI 201 stainless steel be designed for?</h4>
+          <dl><dt>How</dt><dd>Base metal and TIG butt welds (ground flush) in AISI 201 austenitic stainless steel, with the crack growth rate (Paris law) measured.</dd><dt class="got">Answer</dt><dd class="got">Base metal Δσ<sub>C</sub> = <b>286 MPa</b>, 79% above the EC3 category of 160 MPa. Welds reach <b>224 MPa</b>, about twice the EC3 category of 112 MPa. Cracks, however, grow faster than the BS 7910 reference, so generic constants are <b>unconservative</b> for fitness-for-service checks, and a grade-specific curve is proposed.</dd></dl>
+          <p class="cite"><span><i>Journal of Constructional Steel Research</i>, 2026</span><a class="ico" href="paper8.html" aria-label="Open the paper: Fatigue design parameters for AISI 201 austenitic stainless steel and welded connections" title="Open the paper: Fatigue design parameters for AISI 201 austenitic stainless steel and welded connections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg></a></p>
+        </div>
+      </li>
+      <li class="step-a">
+        <div class="mark"><b>2026</b><span>IRS-350CR, 450CR</span></div>
+        <div class="ans">
+          <h4>Does a stronger steel have a higher fatigue strength?</h4>
+          <dl><dt>How</dt><dd>Two martensitic stainless steels, IRS-350CR and IRS-450CR, with a 41% difference in proof strength.</dd><dt class="got">Answer</dt><dd class="got"><b>No.</b> Their fatigue strengths are 270 and 279 MPa, within about 3% of each other. Fatigue strength does not scale with static strength.</dd></dl>
+          <p class="cite"><span><i>Journal of Materials in Civil Engineering (ASCE)</i>, 2026</span><a class="ico" href="paper9.html" aria-label="Open the paper: Fatigue properties of IRS-350CR and IRS-450CR stainless steel for infrastructure applications" title="Open the paper: Fatigue properties of IRS-350CR and IRS-450CR stainless steel for infrastructure applications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg></a></p>
+        </div>
+      </li>
+      <li class="step-a">
+        <div class="mark"><b>2024</b><span>S700</span></div>
+        <div class="ans">
+          <h4>How long do S700 weldments last, and what does a fire in service do?</h4>
+          <dl><dt>How</dt><dd>S700 high-strength steel: weldments, and fatigue life after a fire event during service.</dd></dl>
+          <p class="cite"><span><i>Recent Developments in Structural Engineering, Volume 1</i>, 2024</span><a class="ico" href="chapter1.html" aria-label="Open the paper: Fatigue life assessment of high-strength steel S700 weldment" title="Open the paper: Fatigue life assessment of high-strength steel S700 weldment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg></a></p><p class="cite"><span><i>13th International Conference on Advances in Steel-Concrete Composite Structures (ASCCS 2024)</i>, 2024</span><a class="ico" href="conference3.html" aria-label="Open the paper: Fatigue life evaluation of S700 steel after fire event during service" title="Open the paper: Fatigue life evaluation of S700 steel after fire event during service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg></a></p>
+        </div>
+      </li>
+      <li class="step-a">
+        <div class="mark"><b>2026</b><span>S700 after fire</span></div>
+        <div class="ans">
+          <h4>What if a bridge already carrying fatigue damage is exposed to fire?</h4>
+          <dl><dt>How</dt><dd>Current codes and post-fire assessment practice do not address this sequence. A three-part damage framework separates pre-fire mechanical, fire-induced and post-fire mechanical damage, extending Miner’s rule to sequential thermo-mechanical loading. Tests on S700MC covered four fire temperatures, four pre-damage levels and four stress ranges.</dd><dt class="got">Answer</dt><dd class="got">Fire-induced damage depends <b>non-monotonically</b> on the existing damage. Post-fire assessment based on undamaged (virgin) specimens may be <b>unconservative</b> for bridges that have already seen years of traffic.</dd></dl>
+          <p class="cite"><span><i>Fire Safety Journal</i>, 2026</span><a class="ico" href="paper11.html" aria-label="Open the paper: Post-fire residual fatigue life of S700 HSS subjected to prior fatigue damage" title="Open the paper: Post-fire residual fatigue life of S700 HSS subjected to prior fatigue damage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg></a></p>
+        </div>
+      </li>
+    </ol>
+    <h3>What it changes</h3>
+    <ul>
+      <li>Code-ready S-N curves make it possible to <b>use new, corrosion-resistant stainless steels in construction</b>, since a material cannot be specified without a design curve.</li>
+      <li>Longer-lasting, low-maintenance materials in bridges and coastal structures mean <b>more sustainable construction</b>, with fewer repairs and replacements over the life of the structure.</li>
+      <li>Measured fatigue strengths of 1.8–2× the EC3 categories show <b>how much material is being over-designed</b> today, and how much can be saved with grade-specific curves.</li>
+    </ul>
+    </div>
+    <section class="disc" id="discuss-idea-fatigue" data-thread="idea-fatigue">
+<h2 class="disc-h">Discuss this idea</h2>
 <div class="disc-app"><p class="disc-note">Comments need JavaScript to load.</p></div>
 </section>
   </div>
 </details>
 <details id="monitoring" class="box" name="sec">
-  <summary><span>Bridge Instrumentation and Health Monitoring<small>Which century-old railway bridges to strengthen, restrict or replace</small></span></summary>
-  <div class="body">
-    <h3>The problem</h3>
-    <div class="prob"><p class="lead">Indian Railways, one of the largest railway networks in the world, carries daily traffic over thousands of steel bridges, many of which have already passed their design life. Whether to strengthen, restrict or replace each one is decided on an assessed fatigue life.</p><figure><svg class="mini-fig" viewBox="0 0 320 180" role="img" aria-label="Strain in a bridge girder as a train passes"><path class="f-axis" d="M34 12V150H308"/><text x="308" y="170" text-anchor="end">Time</text><text transform="rotate(-90 20 12)" x="20" y="12" text-anchor="end">Strain</text><path class="f-hot thin" d="M40 126L41 125.7L42 125.5L43 125.4L44 125.6L45 125.8L46 126.2L47.1 126.5L48.1 126.6L49.1 126.5L50.1 126.3L51.1 126L52.1 125.6L53.1 125.4L54.1 125.4L55.1 125.6L56.1 125.9L57.1 126.2L58.1 126.5L59.1 126.6L60.2 126.5L61.2 126.3L62.2 125.9L63.2 125.6L64.2 125.4L65.2 125.4L66.2 125.6L67.2 125.9L68.2 126.3L69.2 126.5L70.2 126.6L71.2 126.5L72.2 127.1L73.3 125.4L74.3 123.9L75.3 123.1L76.3 123.2L77.3 124.2L78.3 125.8L79.3 127.5L80.3 126.8L81.3 125.3L82.3 122.7L83.3 118.9L84.3 114.3L85.3 109.8L86.4 106.2L87.4 104.2L88.4 103.9L89.4 104.8L90.4 106.1L91.4 106.5L92.4 105.2L93.4 101.6L94.4 96.2L95.4 89.8L96.4 83.9L97.4 79.8L98.4 78.3L99.5 79.3L100.5 82.1L101.5 85L102.5 86.4L103.5 84.9L104.5 80.3L105.5 73.1L106.5 64.9L107.5 57.7L108.5 53.3L109.5 52.5L110.5 55.2L111.5 61.4L112.6 67.7L113.6 71.5L114.6 71.5L115.6 67.8L116.6 61.6L117.6 54.9L118.6 49.8L119.6 48L120.6 50.1L121.6 55.4L122.6 62.2L123.6 68.3L124.6 71.7L125.7 71.3L126.7 67.3L127.7 60.9L128.7 54.2L129.7 49.4L130.7 48L131.7 50.5L132.7 56.1L133.7 62.9L134.7 68.8L135.7 71.8L136.7 71L137.7 66.6L138.8 60.1L139.8 53.6L140.8 49.1L141.8 48.1L142.8 51L143.8 56.8L144.8 63.7L145.8 69.3L146.8 71.9L147.8 70.7L148.8 66L149.8 59.4L150.8 52.9L151.9 48.8L152.9 48.3L153.9 51.6L154.9 57.6L155.9 64.4L156.9 69.8L157.9 72L158.9 70.3L159.9 65.3L160.9 58.6L161.9 52.3L162.9 48.5L163.9 48.5L165 52.1L166 58.3L167 65.1L168 70.2L169 72L170 69.9L171 64.7L172 57.9L173 51.8L174 48.3L175 48.7L176 52.7L177 59.1L178.1 65.7L179.1 70.6L180.1 72L181.1 69.5L182.1 63.9L183.1 57.1L184.1 51.2L185.1 48.2L186.1 49L187.1 53.3L188.1 59.8L189.1 66.4L190.1 70.9L191.2 71.9L192.2 69L193.2 63.2L194.2 56.4L195.2 50.7L196.2 48.1L197.2 49.3L198.2 53.9L199.2 60.6L200.2 67L201.2 71.2L202.2 71.7L203.2 68.5L204.3 62.5L205.3 55.7L206.3 50.3L207.3 48L208.3 49.6L209.3 54.6L210.3 61.3L211.3 67.6L212.3 71.4L213.3 71.6L214.3 67.9L215.3 61.7L216.3 55L217.4 49.9L218.4 48L219.4 50L220.4 55.3L221.4 62.1L222.4 68.2L223.4 71.6L224.4 71.3L225.4 67.4L226.4 61L227.4 54.3L228.4 49.5L229.4 48L230.5 50.5L231.5 56.4L232.5 65.3L233.5 72.9L234.5 77.7L235.5 78.8L236.5 76.9L237.5 73.3L238.5 70L239.5 68.6L240.5 70.2L241.5 74.7L242.5 81.3L243.6 88.3L244.6 94.2L245.6 97.9L246.6 99L247.6 98L248.6 96.1L249.6 94.6L250.6 94.6L251.6 96.7L252.6 100.7L253.6 105.8L254.6 111L255.6 115.2L256.7 118L257.7 119.3L258.7 119.4L259.7 119.2L260.7 119.5L261.7 120.8L262.7 123.1L263.7 124.1L264.7 125.6L265.7 127.1L266.7 128.1L267.7 128.4L268.7 127.9L269.8 126.9L270.8 125.7L271.8 124.7L272.8 124.2L273.8 124.3L274.8 124.9L275.8 125.9L276.8 126.7L277.8 127.3L278.8 127.4L279.8 127.1L280.8 126.4L281.8 125.7L282.9 125.1L283.9 124.9L284.9 125L285.9 125.4L286.9 126L287.9 126.5L288.9 126.8L289.9 126.9L290.9 126.6L291.9 126.2L292.9 125.8L293.9 125.5L294.9 125.3L296 125.4L297 125.7L298 126L299 126.3L300 126.5L301 126.5L302 126.4"/><path class="f-base" d="M40 126L42.6 126L45.2 126L47.9 126L50.5 126L53.1 126L55.7 126L58.3 126L61 126L63.6 126L66.2 126L68.8 126L71.4 126L74.1 126L76.7 126L79.3 126L81.9 120.5L84.5 115L87.2 109.5L89.8 104L92.4 98.5L95 93L97.6 87.5L100.3 82L102.9 76.5L105.5 71L108.1 65.5L110.7 60L113.4 60L116 60L118.6 60L121.2 60L123.8 60L126.5 60L129.1 60L131.7 60L134.3 60L136.9 60L139.6 60L142.2 60L144.8 60L147.4 60L150 60L152.7 60L155.3 60L157.9 60L160.5 60L163.1 60L165.8 60L168.4 60L171 60L173.6 60L176.2 60L178.9 60L181.5 60L184.1 60L186.7 60L189.3 60L192 60L194.6 60L197.2 60L199.8 60L202.4 60L205.1 60L207.7 60L210.3 60L212.9 60L215.5 60L218.2 60L220.8 60L223.4 60L226 60L228.6 60L231.3 60L233.9 65.5L236.5 71L239.1 76.5L241.7 82L244.4 87.5L247 93L249.6 98.5L252.2 104L254.8 109.5L257.5 115L260.1 120.5L262.7 126L265.3 126L267.9 126L270.6 126L273.2 126L275.8 126L278.4 126L281 126L283.7 126L286.3 126L288.9 126L291.5 126L294.1 126L296.8 126L299.4 126L302 126"/><text class="f-key" x="112" y="34">Moving train</text><text x="112" y="96">Weight alone</text></svg><figcaption>Schematic, not test data.</figcaption></figure></div>
+  <summary><span>Service life assessment of railway infrastructure<small>How much life is left in the railway’s old steel bridges?</small></span></summary>
+  <div class="body split">
+    <div class="tell">
+    <h3>How the question arose<a class="ico" href="https://sumankmushahary.github.io/monitoring" aria-label="Copy link to this page" title="Copy link to this page" data-copy target="_self"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7L12 17.7"/></svg></a></h3>
+    <figure class="draw"><svg class="mini-fig" viewBox="0 0 320 180" role="img" aria-label="Strain in a bridge girder as a train passes"><path class="f-axis" d="M34 12V150H308"/><text x="308" y="170" text-anchor="end">Time</text><text transform="rotate(-90 20 12)" x="20" y="12" text-anchor="end">Strain</text><path class="f-hot thin" d="M40 126L41 125.7L42 125.5L43 125.4L44 125.6L45 125.8L46 126.2L47.1 126.5L48.1 126.6L49.1 126.5L50.1 126.3L51.1 126L52.1 125.6L53.1 125.4L54.1 125.4L55.1 125.6L56.1 125.9L57.1 126.2L58.1 126.5L59.1 126.6L60.2 126.5L61.2 126.3L62.2 125.9L63.2 125.6L64.2 125.4L65.2 125.4L66.2 125.6L67.2 125.9L68.2 126.3L69.2 126.5L70.2 126.6L71.2 126.5L72.2 127.1L73.3 125.4L74.3 123.9L75.3 123.1L76.3 123.2L77.3 124.2L78.3 125.8L79.3 127.5L80.3 126.8L81.3 125.3L82.3 122.7L83.3 118.9L84.3 114.3L85.3 109.8L86.4 106.2L87.4 104.2L88.4 103.9L89.4 104.8L90.4 106.1L91.4 106.5L92.4 105.2L93.4 101.6L94.4 96.2L95.4 89.8L96.4 83.9L97.4 79.8L98.4 78.3L99.5 79.3L100.5 82.1L101.5 85L102.5 86.4L103.5 84.9L104.5 80.3L105.5 73.1L106.5 64.9L107.5 57.7L108.5 53.3L109.5 52.5L110.5 55.2L111.5 61.4L112.6 67.7L113.6 71.5L114.6 71.5L115.6 67.8L116.6 61.6L117.6 54.9L118.6 49.8L119.6 48L120.6 50.1L121.6 55.4L122.6 62.2L123.6 68.3L124.6 71.7L125.7 71.3L126.7 67.3L127.7 60.9L128.7 54.2L129.7 49.4L130.7 48L131.7 50.5L132.7 56.1L133.7 62.9L134.7 68.8L135.7 71.8L136.7 71L137.7 66.6L138.8 60.1L139.8 53.6L140.8 49.1L141.8 48.1L142.8 51L143.8 56.8L144.8 63.7L145.8 69.3L146.8 71.9L147.8 70.7L148.8 66L149.8 59.4L150.8 52.9L151.9 48.8L152.9 48.3L153.9 51.6L154.9 57.6L155.9 64.4L156.9 69.8L157.9 72L158.9 70.3L159.9 65.3L160.9 58.6L161.9 52.3L162.9 48.5L163.9 48.5L165 52.1L166 58.3L167 65.1L168 70.2L169 72L170 69.9L171 64.7L172 57.9L173 51.8L174 48.3L175 48.7L176 52.7L177 59.1L178.1 65.7L179.1 70.6L180.1 72L181.1 69.5L182.1 63.9L183.1 57.1L184.1 51.2L185.1 48.2L186.1 49L187.1 53.3L188.1 59.8L189.1 66.4L190.1 70.9L191.2 71.9L192.2 69L193.2 63.2L194.2 56.4L195.2 50.7L196.2 48.1L197.2 49.3L198.2 53.9L199.2 60.6L200.2 67L201.2 71.2L202.2 71.7L203.2 68.5L204.3 62.5L205.3 55.7L206.3 50.3L207.3 48L208.3 49.6L209.3 54.6L210.3 61.3L211.3 67.6L212.3 71.4L213.3 71.6L214.3 67.9L215.3 61.7L216.3 55L217.4 49.9L218.4 48L219.4 50L220.4 55.3L221.4 62.1L222.4 68.2L223.4 71.6L224.4 71.3L225.4 67.4L226.4 61L227.4 54.3L228.4 49.5L229.4 48L230.5 50.5L231.5 56.4L232.5 65.3L233.5 72.9L234.5 77.7L235.5 78.8L236.5 76.9L237.5 73.3L238.5 70L239.5 68.6L240.5 70.2L241.5 74.7L242.5 81.3L243.6 88.3L244.6 94.2L245.6 97.9L246.6 99L247.6 98L248.6 96.1L249.6 94.6L250.6 94.6L251.6 96.7L252.6 100.7L253.6 105.8L254.6 111L255.6 115.2L256.7 118L257.7 119.3L258.7 119.4L259.7 119.2L260.7 119.5L261.7 120.8L262.7 123.1L263.7 124.1L264.7 125.6L265.7 127.1L266.7 128.1L267.7 128.4L268.7 127.9L269.8 126.9L270.8 125.7L271.8 124.7L272.8 124.2L273.8 124.3L274.8 124.9L275.8 125.9L276.8 126.7L277.8 127.3L278.8 127.4L279.8 127.1L280.8 126.4L281.8 125.7L282.9 125.1L283.9 124.9L284.9 125L285.9 125.4L286.9 126L287.9 126.5L288.9 126.8L289.9 126.9L290.9 126.6L291.9 126.2L292.9 125.8L293.9 125.5L294.9 125.3L296 125.4L297 125.7L298 126L299 126.3L300 126.5L301 126.5L302 126.4"/><path class="f-base" d="M40 126L42.6 126L45.2 126L47.9 126L50.5 126L53.1 126L55.7 126L58.3 126L61 126L63.6 126L66.2 126L68.8 126L71.4 126L74.1 126L76.7 126L79.3 126L81.9 120.5L84.5 115L87.2 109.5L89.8 104L92.4 98.5L95 93L97.6 87.5L100.3 82L102.9 76.5L105.5 71L108.1 65.5L110.7 60L113.4 60L116 60L118.6 60L121.2 60L123.8 60L126.5 60L129.1 60L131.7 60L134.3 60L136.9 60L139.6 60L142.2 60L144.8 60L147.4 60L150 60L152.7 60L155.3 60L157.9 60L160.5 60L163.1 60L165.8 60L168.4 60L171 60L173.6 60L176.2 60L178.9 60L181.5 60L184.1 60L186.7 60L189.3 60L192 60L194.6 60L197.2 60L199.8 60L202.4 60L205.1 60L207.7 60L210.3 60L212.9 60L215.5 60L218.2 60L220.8 60L223.4 60L226 60L228.6 60L231.3 60L233.9 65.5L236.5 71L239.1 76.5L241.7 82L244.4 87.5L247 93L249.6 98.5L252.2 104L254.8 109.5L257.5 115L260.1 120.5L262.7 126L265.3 126L267.9 126L270.6 126L273.2 126L275.8 126L278.4 126L281 126L283.7 126L286.3 126L288.9 126L291.5 126L294.1 126L296.8 126L299.4 126L302 126"/><text class="f-key" x="112" y="34">Moving train</text><text x="112" y="96">Weight alone</text></svg><figcaption>Schematic, not test data.</figcaption></figure>
+    <p class="lead">Indian Railways, one of the largest railway networks in the world, carries daily traffic over thousands of steel bridges, many of which have already passed their design life.</p>
+    <p>Whether to strengthen, restrict or replace each one is decided on an assessed fatigue life. This work measures the actual stress ranges and cycles under live traffic, and extrapolates them to the whole life of the bridge.</p>
     
-    <h3>How it is being solved</h3>
-    <p>This work measures the actual stress ranges and cycles under live traffic, and extrapolates them to the whole life of the bridge.</p>
-    <h4>How is a bridge in service measured?</h4>
-    <div class="how"><ul>
-      <li>Instrumentation of operating steel plate-girder bridges, recording strain–time histories under live goods, passenger and EMU traffic.</li>
-      <li><b>Signal processing:</b> noise removal, and splitting each record into its quasi-static and dynamic parts.</li>
-      <li><b>Train speed:</b> obtained from the measured response itself.</li>
-      <li><b>Fatigue life:</b> stress ranges and cycle counts from the records, applied through the S-N curve to estimate the remaining life of each bridge.</li>
-    </ul><p class="papers">Paper: <a href="chapter2.html">Stress flow in railway pier based on tilt behavior</a> (Futuristic Trends in Structural Engineering, 2026)</p></div>
-    <h4>How much do moving trains amplify the stress? <span class="tag">Under review</span></h4>
-    <div class="how"><p>The impact factor (coefficient of dynamic augment, CDA) in the IRS Bridge Rules depends on span alone and was calibrated in the steam and early-diesel era. Eight plate-girder bridges of 19–28 m span, most over a century old, were monitored through 776 train passages under modern electric traction.</p>
-    <ul>
-      <li>The <b>heavy goods trains</b>, which cause most of the fatigue damage, showed the <b>lowest dynamic amplification</b>, close to quasi-static.</li>
-      <li>The measurements support a <b>lower impact factor</b> than the code gives for these spans.</li>
-      <li>This lowers the assessed stress range. Because damage scales with the cube of the stress range, the <b>assessed residual fatigue life becomes longer</b>.</li>
-    </ul>
+    <h3>How it is being answered</h3>
+    <ol class="trail">
+      <li class="step-a">
+        <div class="mark"><b>Field</b><span>Industry work</span></div>
+        <div class="ans">
+          <h4>How is a bridge in service measured?</h4>
+          <dl><dt>How</dt><dd>Operating steel plate-girder bridges are instrumented, and strain–time histories recorded under live goods, passenger and EMU traffic. Noise is removed, each record is split into its quasi-static and dynamic parts, and train speed is obtained from the measured response itself.</dd><dt class="got">Answer</dt><dd class="got">Stress ranges and cycle counts from the records, applied through the S-N curve, give the <b>remaining life of each bridge</b>.</dd></dl>
+          
+        </div>
+      </li>
+      <li class="step-a">
+        <div class="mark"><b>2026</b><span>Piers</span></div>
+        <div class="ans">
+          <h4>How does stress flow in a railway pier?</h4>
+          <dl><dt>How</dt><dd>Stress flow in the pier studied from its tilt behaviour.</dd></dl>
+          <p class="cite"><span><i>Futuristic Trends in Structural Engineering</i>, 2026</span><a class="ico" href="chapter2.html" aria-label="Open the paper: Stress flow in railway pier based on tilt behavior" title="Open the paper: Stress flow in railway pier based on tilt behavior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg></a></p>
+        </div>
+      </li>
+      <li class="step-a">
+        <div class="mark"><b>Next</b><span>Impact factor</span></div>
+        <div class="ans">
+          <h4>How much do moving trains amplify the stress? <span class="tag">Under review</span></h4>
+          <dl><dt>How</dt><dd>The impact factor (coefficient of dynamic augment, CDA) in the IRS Bridge Rules depends on span alone and was calibrated in the steam and early-diesel era. Eight plate-girder bridges of 19–28 m span, most over a century old, were monitored through 776 train passages under modern electric traction.</dd><dt class="got">Answer</dt><dd class="got">The <b>heavy goods trains</b>, which cause most of the fatigue damage, showed the <b>lowest dynamic amplification</b>, close to quasi-static. The measurements support a <b>lower impact factor</b> than the code gives for these spans. Damage scales with the cube of the stress range, so the <b>assessed residual fatigue life becomes longer</b>.</dd></dl>
+<details class="deriv"><summary>Why the impact factor matters so much</summary>
 <div class="math">
-      <div class="lbl">Why the impact factor matters so much</div>
       <math display="block">
         <msub><mi>Φ</mi><mi>IRS</mi></msub><mo>=</mo><mn>1.15</mn><mo>+</mo><mfrac><mn>8</mn><mrow><mn>6</mn><mo>+</mo><mi>L</mi></mrow></mfrac>
         <mspace width="2.5em"/>
@@ -231,46 +359,29 @@
         <mo>,</mo><mspace width="0.6em"/><mi>m</mi><mo>=</mo><mn>3</mn>
       </math>
       <div class="note">Because damage scales with the cube of the stress range, an impact factor that is 10% too high cuts the assessed life by about 25% (1/1.1³ ≈ 0.75).</div>
-    </div></div>
-    <h4>Can traffic be linked directly to fatigue life? <span class="tag">In preparation</span></h4>
-    <div class="how"><p>A fatigue life assessment framework for Indian Railways that links traffic, in GMT (gross million tonnes), directly to fatigue life through route-wise traffic and material-specific S-N curves. It works from basic data with linear formulae, and removes the conservatism that the current framework builds in through improper treatment of its input parameters.</p></div>
-
-    <h3>Economic and societal contribution</h3>
+    </div>
+</details>
+          
+        </div>
+      </li>
+      <li class="step-a">
+        <div class="mark"><b>Next</b><span>GMT framework</span></div>
+        <div class="ans">
+          <h4>Can traffic be linked directly to fatigue life? <span class="tag">In preparation</span></h4>
+          <dl><dt>How</dt><dd>A framework for Indian Railways that links traffic, in GMT (gross million tonnes), directly to fatigue life through route-wise traffic and material-specific S-N curves. It works from basic data with linear formulae, and removes the conservatism that the current framework builds in through improper treatment of its input parameters.</dd></dl>
+          
+        </div>
+      </li>
+    </ol>
+    <h3>What it changes</h3>
     <ul>
       <li>An estimated <b>₹20–40 crore a year</b> has been spent over the last two to three decades on assessing the residual life of ageing railway bridges. Measurement-based assessment makes that spending count.</li>
       <li>The measured dynamic amplification for heavy trains <b>lengthens the assessed residual fatigue life</b> of plate-girder bridges. This can defer or avoid strengthening and replacement, a <b>large saving in capital cost</b> across the network, and helps target money at the bridges that really need it.</li>
-      <li>The next step, a GMT-based fatigue framework <span class="tag">In preparation</span>, removes the conservatism of the current method and gives the railway a <b>consistent, network-wide basis</b> for prioritising rehabilitation.</li>
+      <li>The next step, a GMT-based fatigue framework <span class="tag">In preparation</span>, gives the railway a <b>consistent, network-wide basis</b> for prioritising rehabilitation.</li>
     </ul>
-    <p class="share">Link to share: <a href="https://sumankmushahary.github.io/monitoring" target="_self">sumankmushahary.github.io/monitoring</a> <button type="button" class="copy" data-copy="https://sumankmushahary.github.io/monitoring" hidden>Copy link</button></p><section class="disc" id="discuss-idea-monitoring" data-thread="idea-monitoring">
-<h2 class="disc-h">Discuss these ideas</h2>
-<div class="disc-app"><p class="disc-note">Comments need JavaScript to load.</p></div>
-</section>
-  </div>
-</details>
-<details id="design" class="box" name="sec">
-  <summary><span>Design and Retrofitting<small>Consulting practice, August Consulting Engineers</small></span></summary>
-  <div class="body">
-    
-    <h3>Bridges</h3>
-    <ul>
-      <li>Steel plate girder bridges</li>
-      <li>BUG bridges</li>
-      <li>RC and PSC bridges</li>
-      <li>Substructures: isolated footings and pile foundations</li>
-    </ul>
-    <h3>Buildings and industrial structures</h3>
-    <ul>
-      <li>High-rise buildings</li>
-      <li>Steel sheds and steel buildings</li>
-    </ul>
-    <h3>Retrofitting and strengthening</h3>
-    <ul>
-      <li>Steel jacketing and FRP wrap jacketing</li>
-      <li>GFRP laminates</li>
-      <li>Structural assessment and testing of existing structures</li>
-    </ul>
-    <p class="share">Link to share: <a href="https://sumankmushahary.github.io/design" target="_self">sumankmushahary.github.io/design</a> <button type="button" class="copy" data-copy="https://sumankmushahary.github.io/design" hidden>Copy link</button></p><section class="disc" id="discuss-idea-design" data-thread="idea-design">
-<h2 class="disc-h">Discuss these ideas</h2>
+    </div>
+    <section class="disc" id="discuss-idea-monitoring" data-thread="idea-monitoring">
+<h2 class="disc-h">Discuss this idea</h2>
 <div class="disc-app"><p class="disc-note">Comments need JavaScript to load.</p></div>
 </section>
   </div>

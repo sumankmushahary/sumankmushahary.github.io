@@ -82,7 +82,7 @@
     "acc": "03/Mar/2024",
     "pdf": "",
     "note": "Brij Mohan Lal Memorial Prize, IEI, 2025",
-    "theme": "fire",
+    "theme": "materials",
     "about": ""
   },
   {
@@ -116,7 +116,7 @@
     "doi": "10.1061/JMCEE7.MTENG-15937",
     "acc": "28/Feb/2023",
     "pdf": "https://drive.google.com/file/d/1HHG6uwALoEPsAGwS7bALMBB9O24QqNbv/view?usp=sharing",
-    "theme": "fire",
+    "theme": "materials",
     "about": "<p><b>S700 high-strength steel and butt welds:</b> post-fire ultimate strength drops 20–30% above 500 °C, and air-cooled welds lose about 30% more than water-cooled ones.</p>"
   },
   {
@@ -133,7 +133,7 @@
     "doi": "10.1016/j.jcsr.2022.107503",
     "acc": "12/Aug/2022",
     "pdf": "https://drive.google.com/file/d/1fOvPHovwrGqDTH-NJtKPJd9cMcm8Spty/view?usp=sharing",
-    "theme": "fire",
+    "theme": "materials",
     "about": "<p><b>Grade 10.9 high-strength bolts</b> (44 tests, tension and shear, up to 800 °C): strength follows an inverted-S curve on heating and is regained linearly down to about 400 °C on cooling. Tension and shear behave differently, so separate reduction factors are proposed in place of the single EN 1993-1-2 curve.</p>"
   },
   {
@@ -150,7 +150,7 @@
     "doi": "10.1016/j.tws.2020.107351",
     "acc": "28/Nov/2020",
     "pdf": "https://drive.google.com/file/d/1NkutwJLhOMpZOyynWmM6yyF6rVxbEgD_/view?usp=sharing",
-    "theme": "fire",
+    "theme": "materials",
     "about": "<p><b>E350 structural steel</b> (IS 2062): yield strength, ultimate strength and modulus through growth, cooling and post-fire phases. Strength and stiffness are regained more slowly on cooling than they are lost on heating, and full recovery happens only if the steel was heated below about 600 °C. Stress-strain models are proposed for each phase.</p>"
   },
   {
@@ -212,7 +212,7 @@
     "details": "CSIR-NML, Jamshedpur, India",
     "doi": "",
     "pdf": "",
-    "theme": "fire",
+    "theme": "materials",
     "about": ""
   },
   {

@@ -1,7 +1,7 @@
 {
   "fire": [],
-  "fatigue": [],
+  "materials": [],
   "stability": [],
-  "shm": [],
-  "design": []
+  "fatigue": [],
+  "shm": []
 }
