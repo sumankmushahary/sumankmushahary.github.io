@@ -100,7 +100,8 @@
     "acc": "06/Nov/2023",
     "pdf": "https://drive.google.com/file/d/1DZcyn_np287yhzqnRSW1rSMUZtUkRK_L/view?usp=sharing",
     "theme": "fire",
-    "about": "<p><b>S700 T-stubs</b> (22 specimens, plus 17 coupons) in heating and cooling: about 90% of strength is regained post-fire. The failure mode at room temperature changes at elevated temperature, governed by the relative strength of plate and bolts. EC3 predicts the capacity closely, while AISC 360 is highly conservative.</p>"
+    "about": "<p><b>S700 T-stubs</b> (22 specimens, plus 17 coupons) in heating and cooling: about 90% of strength is regained post-fire. The failure mode at room temperature changes at elevated temperature, governed by the relative strength of plate and bolts. EC3 predicts the capacity closely, while AISC 360 is highly conservative.</p>",
+    "alsoTheme": "materials"
   },
   {
     "slug": "mechanical-properties-s700-butt-weld-fire-2023",

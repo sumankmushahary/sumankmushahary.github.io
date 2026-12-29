@@ -136,7 +136,7 @@ ${p.doi || p.pdf ? `<p class="p-links">${p.doi ? `<a href="https://doi.org/${esc
     body: `<main class="paper split">
 <div class="tell">
 ${p.about ? `<h2>About this work</h2>\n${p.about}` : ''}
-${p.theme ? `<p>Part of the theme <a href="ideas.html#${p.theme}">${themeName[p.theme]}</a>.</p>` : ''}
+${p.theme ? `<p>Part of the theme${p.alsoTheme ? 's' : ''} ${[p.theme, p.alsoTheme].filter(Boolean).map(x => `<a href="ideas.html#${x}">${themeName[x]}</a>`).join(' and ')}.</p>` : ''}
 ${p.about || p.theme ? '' : '<p>Details and links are above. Questions about this work are welcome here.</p>\n'}</div>
 ${discuss('paper-' + p.slug, p.title, `${p.page}.html`, 'Discuss this paper')}
 </main>`
