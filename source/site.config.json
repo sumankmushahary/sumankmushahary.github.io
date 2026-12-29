@@ -6,6 +6,15 @@
   "ownerEmail": "SumanKMushahary@gmail.com",
   "analyticsId": "G-L74BWKC03D",
   "searchConsoleToken": "",
-  "providers": ["google"],
-  "firebase": null
+  "providers": [
+    "google"
+  ],
+  "firebase": {
+    "apiKey": "AIzaSyBjHcEP6LpvZhtF_GG2u0IhJxakI5k_lQI",
+    "authDomain": "sumankmushahary-web.firebaseapp.com",
+    "projectId": "sumankmushahary-web",
+    "storageBucket": "sumankmushahary-web.firebasestorage.app",
+    "messagingSenderId": "683623961308",
+    "appId": "1:683623961308:web:c88092e9fdbf5749aa1a19"
+  }
 }
