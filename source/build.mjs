@@ -20,7 +20,7 @@ for (const d of ['assets']) fs.mkdirSync(new URL('../' + d, import.meta.url), { 
 const themes = [
   ['fire', 'Safety of structures in natural fire'], ['materials', 'Material properties in fire'],
   ['stability', 'Unified member capacity for any material'], ['fatigue', 'Fatigue strength of modern materials'],
-  ['monitoring', 'Service life assessment of railway infrastructure']];
+  ['monitoring', 'Service life assessment of railway infrastructure'], ['shear', 'Shear strength of pultruded FRP']];
 const themeName = Object.fromEntries(themes);
 
 // Every discussion on the site: id -> title and address
@@ -75,7 +75,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 <body${cls ? ` class="${cls}"` : ''}>
 <div class="sitebar"><nav aria-label="Main">
 <a class="brand" href="${up}index.html">${NAME}</a>
-<span class="menu">${item('index.html', 'CV')}${item('ideas.html', 'Ideas &amp; Themes')}${item('books.html', 'Books')}${item('discussions.html', 'Discussions')}</span>
+<span class="menu">${item('index.html', 'CV')}${item('ideas.html', 'Themes')}${item('books.html', 'Books')}${item('discussions.html', 'Discussions')}</span>
 </nav></div>
 ${band ? `<div class="band">${band}</div>` : ''}
 ${body}
@@ -136,7 +136,7 @@ ${p.doi || p.pdf ? `<p class="p-links">${p.doi ? `<a href="https://doi.org/${esc
     body: `<main class="paper split">
 <div class="tell">
 ${p.about ? `<h2>About this work</h2>\n${p.about}` : ''}
-${p.theme ? `<p>Part of the idea <a href="ideas.html#${p.theme}">${themeName[p.theme]}</a>.</p>` : ''}
+${p.theme ? `<p>Part of the theme <a href="ideas.html#${p.theme}">${themeName[p.theme]}</a>.</p>` : ''}
 ${p.about || p.theme ? '' : '<p>Details and links are above. Questions about this work are welcome here.</p>\n'}</div>
 ${discuss('paper-' + p.slug, p.title, `${p.page}.html`, 'Discuss this paper')}
 </main>`
@@ -157,7 +157,7 @@ page({
     knowsAbout: ['Steel structures', 'Structures in fire', 'Fatigue life assessment', 'Structural stability', 'Structural health monitoring'],
     sameAs: ['https://orcid.org/0000-0001-7749-2865', 'https://scholar.google.com/citations?user=LPNoczYAAAAJ'] } },
   cls: 'home', band: homeHead + bridge(),
-  body: `<section class="themes"><div class="in"><h2>How much capacity and life does a real steel structure actually have?</h2><ul>${themes.map(([id]) => `<li><a href="ideas.html#${id}">${figs[id]()}<b>${themeName[id]}</b><span>${problem(id)}</span></a></li>`).join('')}</ul></div></section>
+  body: `<section class="themes"><div class="in"><h2>How much capacity and life does a real structure actually have?</h2><ul>${themes.map(([id]) => `<li><a href="ideas.html#${id}">${figs[id]()}<b>${themeName[id]}</b><span>${problem(id)}</span></a></li>`).join('')}</ul></div></section>
 <div class="wrap">\n` + homeRest.replace('{{PUBS}}', () => pubs)
     .replace('{{BOOKS}}', () => books.map(b => `<div class="row"><div class="yr">${esc(b.status || b.meta.match(/\d{4}/)[0])}</div><div>
 <div class="what"><a class="title" href="books.html#${b.slug}">${esc(b.title)}</a></div>
@@ -171,17 +171,17 @@ let k = 0, now = '';
 const used = new Set();
 page({
   file: 'ideas.html', nav: 'ideas.html', css: ['research'],
-  title: `Ideas: structures in fire, member capacity, fatigue, railway bridges | ${NAME}`,
-  desc: 'Five questions behind the research and how each paper answers them: structures in natural fire, steel properties in fire, member capacity, fatigue, and railway bridge life.',
+  title: `Research themes: fire, member capacity, fatigue, railway bridges, FRP | ${NAME}`,
+  desc: 'Research themes and what each paper tries to answer: structures in natural fire, steel properties in fire, member capacity, fatigue, railway bridge life and pultruded FRP.',
   band: splitHeader(ideasSrc)[0],
   body: '<div class="wrap">\n' + splitHeader(ideasSrc)[1]
     .replace(/<details id="(\w+)" class="box"|(<h3>How the question arose)(?=<\/h3>)|{{DRAW}}/g, (m, id, h) => { if (id) { now = id; return m; } if (h) return h + share(now); return `<figure class="draw">${figs[now]()}<figcaption>Schematic, not test data.</figcaption></figure>`; })
     .replace(/((?:{{PAPER:[\w-]+}})+)/g, m => [...m.matchAll(/PAPER:([\w-]+)/g)].map(([, s]) => { const p = papers.find(x => x.slug === s); if (!p) throw new Error('no paper ' + s); used.add(s); return `<p class="cite"><span><i>${esc(p.venue)}</i>, ${p.year}</span>${icon('page', p.page + '.html', 'Open the paper: ' + p.title)}</p>`; }).join(''))
     .replace(/{{FIGS:(\w+)}}/g, (_, key) => figures[key].length ? `<div class="figs">${figures[key].map(f => `<figure><img src="${esc(drive(f.src))}" alt="${esc(f.caption)}" loading="lazy"><figcaption>${esc(f.caption)}</figcaption></figure>`).join('')}</div>` : '')
-    .replace(/{{DISCUSS}}/g, () => { const [id, name] = themes[k++]; shortLink(id, name, text(problem(id)), `ideas.html#${id}`); return discuss('idea-' + id, name, `ideas.html#${id}`, 'Discuss this idea'); }) + '</div>'
+    .replace(/{{DISCUSS}}/g, () => { const [id, name] = themes[k++]; shortLink(id, name, text(problem(id)), `ideas.html#${id}`); return discuss('idea-' + id, name, `ideas.html#${id}`, 'Discuss this theme'); }) + '</div>'
 });
 
-for (const p of papers) if (p.theme && !used.has(p.slug)) throw new Error('not shown under any idea: ' + p.slug);
+for (const p of papers) if (p.theme && !used.has(p.slug)) throw new Error('not shown under any theme: ' + p.slug);
 shortLink('design', 'Design and Retrofitting', 'Consulting practice, August Consulting Engineers', 'index.html#design-and-retrofitting');
 
 // ---------- books ----------
@@ -217,9 +217,9 @@ page({
   file: 'discussions.html', nav: 'discussions.html',
   title: `Discussions on papers, books and ideas | ${NAME}`,
   desc: 'Ask questions and discuss the papers, books and research ideas of Dr Suman Kumar Mushahary, structural engineer and researcher.',
-  band: '<div class="in"><h1>Discussions</h1><p>Every paper, book and idea has its own discussion. Pick one below, or raise something new at the end of this page.</p></div>',
+  band: '<div class="in"><h1>Discussions</h1><p>Every paper, book and theme has its own discussion. Pick one below, or raise something new at the end of this page.</p></div>',
   body: `<main class="paper hub">
-<h2>Ideas</h2><ul>${themes.map(t => row('idea-' + t[0])).join('')}</ul>
+<h2>Themes</h2><ul>${themes.map(t => row('idea-' + t[0])).join('')}</ul>
 <h2>Books</h2><ul>${books.map(b => row('book-' + b.slug, b.status || b.kind)).join('')}</ul>
 <h2>Papers</h2><ul>${papers.map(p => row('paper-' + p.slug, `${p.venue}, ${p.year}`)).join('')}</ul>
 ${open}</main>`

@@ -46,5 +46,9 @@ export const figs = {
     const q = t => t < .15 || t > .85 ? 0 : Math.min(1, (t - .15) / .12, (.85 - t) / .12), y = t => 126 - q(t) * 66;
     return frame('Strain in a bridge girder as a train passes', 'Time', 'Strain',
       `<path class="f-hot thin" d="${line(range(0, 1, 260).map(t => [40 + t * 262, y(t) - Math.sin(t * 150) * (3 + 9 * q(t)) * (t > .85 ? Math.exp(-(t - .85) * 12) : t < .12 ? .2 : 1)]))}"/><path class="f-base" d="${line(range(0, 1, 100).map(t => [40 + t * 262, y(t)]))}"/><text class="f-key" x="112" y="34">Moving train</text><text x="112" y="96">Weight alone</text>`);
+  },
+  shear: () => {
+    const fibres = [62, 74, 86, 98, 110, 122].map(y => `M24 ${y}H296`).join('');
+    return `<svg class="mini-fig" viewBox="0 0 320 180" role="img" aria-label="Side view of a pultruded beam squeezed between two loads, with cracks spreading from the web to flange junctions"><path class="f-axis" opacity=".45" d="${fibres}"/><path class="f-base" d="M24 42H296V52H24ZM24 132H296V142H24ZM24 52V132M296 52V132M136 34H184V42H136ZM136 142H184V150H136Z"/><path class="f-base" d="M160 8V30M154 23L160 31L166 23M160 176V154M154 161L160 153L166 161"/><path class="f-hot" d="M136 52L118 70L124 76L102 96M184 132L202 114L196 108L218 88"/><text x="178" y="24">Load</text><text class="f-key" x="226" y="84">Crack</text><text x="28" y="172">Fibres →</text></svg>`;
   }
 };

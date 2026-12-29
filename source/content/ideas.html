@@ -1,7 +1,7 @@
 <header>
-  <h1>Five questions about real steel structures</h1>
-  <p>Experiments, analytical mechanics and field measurement, aimed at one thing: how much capacity and life does a real steel structure actually have, and how far are the codes from it?</p>
-  <p>Each idea starts with how the question arose, then takes the papers one by one and says what each of them tries to answer.</p>
+  <h1>Research themes</h1>
+  <p>Experiments, analytical mechanics and field measurement, aimed at one thing: how much capacity and life does a real structure actually have, and how far are the codes from it?</p>
+  <p>Each theme starts with how the question arose, then takes the papers one by one and says what each of them tries to answer.</p>
 </header>
 
 <details id="fire" class="box" name="sec" open>
@@ -31,15 +31,9 @@
           {{PAPER:experimental-study-s700-t-stub-heating-2024}}
         </div>
       </li>
-      <li class="step-a">
-        <div class="mark"><b>Also</b></div>
-        <div class="ans">
-          <h4>And tubular joints?</h4>
-          <p>Asks the same question of tubular (RHS) high-strength steel T-joints at elevated temperature.</p>
-          
-        </div>
-      </li>
     </ol>
+    <h3>Future work</h3>
+    <p>Tubular high-strength steel joints in fire.</p>
     <h3>Why it matters</h3>
     <ul>
       <li>Understanding the <b>cooling phase</b> tells engineers how long a structure stays safe after the fire peaks. This supports timely evacuation and safer decisions for firefighters entering a cooling building.</li>
@@ -91,15 +85,9 @@
           {{PAPER:mechanical-performance-corroded-tmt-steel-rebars-2024}}{{PAPER:mechanical-performance-corroded-tmt-steel-rebars-2022}}
         </div>
       </li>
-      <li class="step-a">
-        <div class="mark"><b>Next</b><span>Couplers</span></div>
-        <div class="ans">
-          <h4>And rebars joined by couplers? <span class="tag">Under review</span></h4>
-          <p>Asks the same question of rebars spliced with threaded mechanical couplers.</p>
-          
-        </div>
-      </li>
     </ol>
+    <h3>Future work</h3>
+    <p>Rebars joined with mechanical couplers, after fire.</p>
     <h3>Why it matters</h3>
     <ul>
       <li>Heating-and-cooling data for <b>Indian structural steel</b> and its connections is needed in a form that can go directly into design codes.</li>
@@ -195,20 +183,13 @@
           {{PAPER:development-validation-geometric-equilibrium-framework-metallic-2026}}
         </div>
       </li>
-      <li class="step-a">
-        <div class="mark"><b>GE-2</b><span>Inelastic extension</span></div>
-        <div class="ans">
-          <h4>What about stocky sections? <span class="tag">Under review</span></h4>
-          <p>How the same idea carries into stocky hollow sections, where local plate buckling and strain hardening govern, by taking the section resistance directly from the material stress–strain curve.</p>
-          
-        </div>
-      </li>
     </ol>
+    <h3>Future work</h3>
+    <p>GE-2: extending the framework to stocky sections.</p>
     <h3>Why it matters</h3>
     <ul>
       <li>If column strength can be predicted from <b>basic coupon tests and imperfection measurements</b>, a new material need not wait for a large column-testing programme to reach the design codes.</li>
       <li>A steel or alloy <b>manufacturer could bring a new material to market with a ready design curve</b>, pending confirmatory verification for wider acceptance.</li>
-      <li>The strength reserve of stocky columns from strain hardening could allow <b>lighter sections</b>.</li>
     </ul>
     </div>
     {{DISCUSS}}
@@ -295,39 +276,41 @@
           {{PAPER:stress-flow-railway-pier-based-tilt-2026}}
         </div>
       </li>
-      <li class="step-a">
-        <div class="mark"><b>Next</b><span>Impact factor</span></div>
-        <div class="ans">
-          <h4>How much do moving trains amplify the stress? <span class="tag">Under review</span></h4>
-          <p>Whether the impact factor (coefficient of dynamic augment, CDA) in the IRS Bridge Rules, which depends on span alone and was calibrated in the steam and early-diesel era, still suits modern electric traction. Eight plate-girder bridges, most over a century old, were monitored under 776 train passages.</p>
-<details class="deriv"><summary>Why the impact factor matters so much</summary>
-<div class="math">
-      <math display="block">
-        <msub><mi>Φ</mi><mi>IRS</mi></msub><mo>=</mo><mn>1.15</mn><mo>+</mo><mfrac><mn>8</mn><mrow><mn>6</mn><mo>+</mo><mi>L</mi></mrow></mfrac>
-        <mspace width="2.5em"/>
-        <mi>D</mi><mo>∝</mo><msup><mrow><mo>(</mo><mi>Φ</mi><mspace width="0.2em"/><mi>Δ</mi><msub><mi>σ</mi><mtext>static</mtext></msub><mo>)</mo></mrow><mi>m</mi></msup>
-        <mo>,</mo><mspace width="0.6em"/><mi>m</mi><mo>=</mo><mn>3</mn>
-      </math>
-      <div class="note">Because damage scales with the cube of the stress range, an impact factor that is 10% too high cuts the assessed life by about 25% (1/1.1³ ≈ 0.75).</div>
+    </ol>
+    <h3>Future work</h3>
+    <p>Impact factor for bridges under modern traction, and life rating based on traffic (GMT).</p>
+    <h3>Why it matters</h3>
+    <ul>
+      <li>An estimated <b>₹20–40 crore a year</b> has been spent over the last two to three decades on assessing the residual life of ageing railway bridges. Measurement helps make that spending count.</li>
+      <li>A better estimate of remaining life helps decide <b>which bridges to strengthen or replace, and which can wait</b>.</li>
+    </ul>
     </div>
+    {{DISCUSS}}
+  </div>
 </details>
-          
-        </div>
-      </li>
+<details id="shear" class="box" name="sec">
+  <summary><span>Shear strength of pultruded FRP<small>What happens when a load presses straight into a thin FRP web?</small></span></summary>
+  <div class="body split">
+    <div class="tell">
+    <h3>How the question arose</h3>
+    {{DRAW}}
+    <p class="lead">Pultruded fibre-reinforced polymer (FRP) sections look like steel sections, but they do not carry load like steel. Most of the fibres run along the length of the member, so it is strong in that direction and much weaker across it.</p>
+    <p><b>Why shear is critical:</b> shear in the web is carried largely by the resin and by the few fibres that cross it, not by the main fibres. At a support or under a concentrated load, the thin web takes high shear and crushing together, and the stress peaks where the web meets the flange. Steel can yield there and share the load. FRP is brittle, so it cracks and splits instead, often before the strong fibres along the length are fully used. Shear and web crippling can therefore decide the strength of the member, and design rules written for steel do not carry over directly.</p>
+    {{FIGS:shear}}
+    <h3>What each paper tries to answer</h3>
+    <ol class="trail">
       <li class="step-a">
-        <div class="mark"><b>Next</b><span>GMT framework</span></div>
+        <div class="mark"><b>2021</b><span>GFRP web crippling</span></div>
         <div class="ans">
-          <h4>Can traffic be linked directly to fatigue life? <span class="tag">In preparation</span></h4>
-          <p>Whether fatigue life can be read directly from the traffic a route carries, in GMT (gross million tonnes), using route-wise traffic, material-specific S-N curves and linear formulae.</p>
-          
+          <h4>How much concentrated load can a pultruded web take?</h4>
+          <p>How the web of a pultruded glass-FRP (GFRP) wide-flange section fails when it is squeezed between loads on both flanges, at the end of a member and away from it, and how that strength can be estimated for design. The study is experimental.</p>
+          {{PAPER:experimental-investigation-web-crippling-behaviour-pultruded-2021}}
         </div>
       </li>
     </ol>
     <h3>Why it matters</h3>
     <ul>
-      <li>An estimated <b>₹20–40 crore a year</b> has been spent over the last two to three decades on assessing the residual life of ageing railway bridges. Measurement helps make that spending count.</li>
-      <li>A better estimate of remaining life helps decide <b>which bridges to strengthen or replace, and which can wait</b>.</li>
-      <li>A traffic-based framework would give the railway a <b>consistent, network-wide basis</b> for prioritising rehabilitation.</li>
+      <li>Supports and load points are where a pultruded member is most exposed, so <b>safe use of FRP in structures</b> depends on knowing its web strength there.</li>
     </ul>
     </div>
     {{DISCUSS}}
