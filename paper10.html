@@ -40,6 +40,17 @@
 <div class="tell">
 <h2>About this work</h2>
 <p>The GE framework removes the fitted constant. It keeps the second-order amplification <b>exact</b>, carries geometric imperfection and residual stress as <b>measurable physical inputs</b>, and needs only four coupon properties: <i>E</i>, <i>f<sub>y</sub></i>, <i>f<sub>u</sub></i> and <i>ε<sub>u</sub></i>. It has been validated against 296 flexural buckling tests on carbon steel, high-strength steel and austenitic, ferritic and lean duplex stainless steel, and it reproduces the EC3, IS 800, AISC 360 and AS 4100 column curves to within 2%.</p>
+<details class="deriv"><summary>What the code constants really stand for</summary>
+<table class="cmp">
+      <tr><th>Code curve</th><th>Fitted constant</th><th>Equivalent GE inputs (δ<sub>0</sub>, σ<sub>r</sub>/f<sub>y</sub>)</th></tr>
+      <tr><td>EC3 curve a<sub>0</sub></td><td class="n">α = 0.13</td><td class="n">L<sub>e</sub>/1060, 0.00</td></tr>
+      <tr><td>EC3 / IS 800 curve a</td><td class="n">α = 0.21</td><td class="n">L<sub>e</sub>/980, 0.05</td></tr>
+      <tr><td>EC3 / IS 800 curve b</td><td class="n">α = 0.34</td><td class="n">L<sub>e</sub>/520, 0.05</td></tr>
+      <tr><td>AISC 360-22 (compact)</td><td class="n">0.658 / 0.877</td><td class="n">L<sub>e</sub>/640, 0.00</td></tr>
+      <tr><td>AS 4100, cold-formed hollow</td><td class="n">α<sub>b</sub> = 0.5</td><td class="n">L<sub>e</sub>/400, 0.00</td></tr>
+    </table>
+<p class="fine">Best-fit over λ̄ = 0.2–2.0 for a 150 × 150 × 8 CF RHS, f<sub>y</sub> = 250 MPa. Each code constant is shown to be one combination of imperfection and residual stress, which the GE framework keeps separate.</p>
+</details>
 <p>Part of the idea <a href="ideas.html#stability">Unified member capacity for any material</a>.</p>
 </div>
 <section class="disc" id="discuss-paper-development-validation-geometric-equilibrium-framework-metallic-2026" data-thread="paper-development-validation-geometric-equilibrium-framework-metallic-2026">
