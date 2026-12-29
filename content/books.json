@@ -1,0 +1,45 @@
+[
+  {
+    "slug": "curse-of-competence",
+    "group": "Fiction",
+    "title": "Curse of Competence",
+    "subtitle": "Good enough to endure, never enough to transcend",
+    "kind": "Novel · Literary fiction",
+    "by": "Suman M, PhD",
+    "status": "",
+    "meta": "First edition, Mumbai, 2026 · ISBN 978-93-5737-910-6",
+    "cover": "img/curse-of-competence-cover.jpg",
+    "links": [
+      {
+        "label": "Amazon (Kindle)",
+        "url": "https://www.amazon.in/dp/B0GQSJN2RP"
+      },
+      {
+        "label": "Flipkart",
+        "url": "https://www.flipkart.com/curse-competence-good-enough-endure-never-transcend/p/itm11d1a21deac10?pid=9789357379106"
+      },
+      {
+        "label": "Pothi",
+        "url": "https://store.pothi.com/book/suman-m-curse-competence-0/"
+      },
+      {
+        "label": "Goodreads",
+        "url": "https://www.goodreads.com/book/show/247398639-curse-of-competence"
+      }
+    ],
+    "description": "\n      <p>Waidehi has a comfortable corporate job in Mumbai and a future everyone around her approves of. Then cancer arrives. She survives it, and finds that the harder fight comes afterwards: whether to settle for stability or walk away from it to pursue a PhD at IIT Bombay.</p>\n      <p><i>Curse of Competence</i> is not an inspirational story. It is an honest one, about what it costs to be good at something and to refuse to settle.</p>\n      <h3>What the book explores</h3>\n      <ul>\n        <li>The invisible costs of high competence: loneliness, fractured relationships and sacrifices that no CV ever shows.</li>\n        <li>Biological clocks against career dreams, and the price modern Indian women pay for chasing meaningful lives.</li>\n        <li>The real world of Indian STEM ambition: research, academia and the systems no one admits exist.</li>\n        <li>Mumbai in full: local trains, Ganpati festivals, corporate offices and the IIT Bombay campus.</li>\n      </ul>\n      <h3>About the author</h3>\n      <p>Written by a triple IITian (BTech and MTech, IIT Madras; PhD, IIT Guwahati) and practising structural engineer, who brings first-hand insight into Indian research and industry.</p>"
+  },
+  {
+    "slug": "cfst-columns-handbook",
+    "group": "Technical",
+    "title": "Design of Concrete Filled Steel Tube (CFST) Columns",
+    "subtitle": "A Handbook Adapted to IS 11384:2022",
+    "kind": "Design handbook",
+    "by": "Suman Kumar Mushahary and Prof. Mashudha Sultana (NIT Tiruchirappalli)",
+    "status": "In preparation",
+    "meta": "Sponsored by Jindal Stainless",
+    "cover": "",
+    "links": [],
+    "description": "\n      <p>A practical design handbook for concrete-filled steel tube columns following IS 11384:2022, the Indian code for composite construction. It is intended for practising engineers who need worked procedures, not just code clauses.</p>"
+  }
+]

@@ -1,0 +1,204 @@
+// Turns content/ into the finished website in docs/. Run: node build.mjs
+import fs from 'node:fs';
+const read = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
+const write = (f, t) => fs.writeFileSync(new URL('docs/' + f, import.meta.url), t);
+const cfg = JSON.parse(read('site.config.json'));
+const papers = JSON.parse(read('content/papers.json'));
+const books = JSON.parse(read('content/books.json'));
+const figures = JSON.parse(read('content/figures.json'));
+const base = cfg.siteUrl.replace(/\/+$/, '');
+const ME = 'Mushahary, S. K.', NAME = 'Suman Kumar Mushahary';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const text = h => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const clip = (s, n = 158) => s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…';
+const drive = u => { const m = u.match(/drive\.google\.com.*?(?:\/d\/|[?&]id=)([\w-]+)/); return m ? `https://lh3.googleusercontent.com/d/${m[1]}` : u; };
+for (const f of ['research.html', 'moderate.html']) fs.rmSync(new URL('docs/' + f, import.meta.url), { force: true });
+for (const d of ['assets', 'papers']) fs.mkdirSync(new URL('docs/' + d, import.meta.url), { recursive: true });
+
+const themes = [
+  ['fire', 'Steel in Fire: Materials and Connections'], ['fatigue', 'Fatigue Life Assessment'],
+  ['stability', 'Structural Stability: Column Buckling Without Calibration Constants'],
+  ['monitoring', 'Bridge Instrumentation and Health Monitoring'], ['design', 'Design and Retrofitting']];
+const themeName = Object.fromEntries(themes);
+
+// Every discussion on the site: id -> title and address
+const threads = {};
+const discuss = (id, title, href, heading = 'Discussion') => {
+  if (!/^[a-z0-9-]{1,100}$/.test(id) || threads[id]) throw new Error('bad or repeated discussion id ' + id);
+  threads[id] = { title, href };
+  return `<section class="disc" id="discuss-${id}" data-thread="${id}">
+<h2 class="disc-h">${heading}</h2>
+<div class="disc-app"><p class="disc-note">Comments need JavaScript to load.</p></div>
+</section>`;
+};
+
+const pages = [];
+function page({ file, title, desc, body, css = [], ld, head = '', nav = '', index = true, image = 'img/suman-kumar-mushahary.jpg', type = 'website' }) {
+  const up = file.includes('/') ? '../' : '';
+  const url = base && `${base}/${file === 'index.html' ? '' : file}`;
+  const item = (f, t) => `<a href="${up}${f}"${nav === f ? ' aria-current="page"' : ''}>${t}</a>`;
+  let html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="author" content="${NAME}">
+${index ? '' : '<meta name="robots" content="noindex">\n'}${url && index ? `<link rel="canonical" href="${url}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${base}/${image}">\n` : ''}<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="${type}">
+${file === 'index.html' && cfg.searchConsoleToken ? `<meta name="google-site-verification" content="${esc(cfg.searchConsoleToken)}">\n` : ''}${head}${css.map(c => `<link rel="stylesheet" href="${up}assets/${c}.css">\n`).join('')}<link rel="stylesheet" href="${up}assets/site.css">
+${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}${!cfg.preview && cfg.analyticsId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${cfg.analyticsId}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${cfg.analyticsId}');</script>\n` : ''}</head>
+<body>
+<div class="sitebar"><nav aria-label="Main">
+<a class="brand" href="${up}index.html">${NAME}</a>
+<span class="menu">${item('index.html', 'CV')}${item('ideas.html', 'Ideas &amp; Themes')}${item('books.html', 'Books')}${item('discussions.html', 'Discussions')}</span>
+</nav></div>
+${body}
+<script src="${up}assets/config.js"></script>
+<script src="${up}assets/site.js"></script>
+<script type="module" src="${up}assets/comments.js"></script>
+</body>
+</html>
+`;
+  // Links to other websites open in a new tab
+  html = html.replace(/<a (?=[^>]*href="https?:)(?![^>]*target=)/g, '<a target="_blank" rel="noopener" ');
+  write(file, html);
+  if (index) pages.push(url);
+}
+
+// ---------- papers ----------
+const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const accKey = a => { if (!a) return 0; const [d, m, y] = a.split('/'); return y * 10000 + (MON.indexOf(m) + 1) * 100 + +d; };
+const authorsHTML = p => esc(p.authors).replace(ME, `<strong>${ME}</strong>`);
+const authorList = p => p.authors.split(/(?<=\.),\s+/);
+let pubs = '';
+for (const section of [...new Set(papers.map(p => p.type))]) {
+  const list = papers.filter(p => p.type === section).sort((a, b) => b.year - a.year || accKey(b.acc) - accKey(a.acc));
+  const qc = {}; list.forEach(p => { if (p.q) qc[p.q] = (qc[p.q] || 0) + 1; });
+  const qs = Object.keys(qc).sort().map(k => `${qc[k]} ${k}`).join(', ');
+  pubs += `<h3>${section} <small>(${list.length}${qs ? ' · ' + qs : ''})</small></h3>`;
+  let n = list.length, year = null;
+  for (const p of list) {
+    if (p.year !== year) { pubs += `${year ? '</ol>' : ''}<h4>${p.year}</h4><ol reversed start="${n}">`; year = p.year; }
+    n--;
+    pubs += `\n<li>${authorsHTML(p)} (${p.year}). <a class="title" href="papers/${p.slug}.html">${esc(p.title)}.</a> <span class="venue">${esc(p.venue)}</span>${p.details ? ', ' + esc(p.details) : ''}.`
+      + (p.q ? `<span class="tag">${p.q}</span>` : '') + (p.status ? ` <span class="status">(${esc(p.status)})</span>` : '')
+      + (p.acc ? `<br><span class="acc">Accepted on: ${esc(p.acc)}</span>` : '') + (p.note ? `<br><span class="status">★ ${esc(p.note)}</span>` : '')
+      + `<div class="links">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">DOI</a>` : ''}${p.pdf ? `<a class="pdf" href="${esc(p.pdf)}">PDF</a>` : ''}<a href="papers/${p.slug}.html#discuss-paper-${p.slug}">Discuss</a></div></li>`;
+  }
+  pubs += '</ol>';
+}
+
+for (const p of papers) {
+  const kind = { 'Journal Articles': 'Journal article', 'Conference Papers': 'Conference paper', 'Book Chapters': 'Book chapter' }[p.type];
+  const meta = (n, v) => v ? `<meta name="${n}" content="${esc(v)}">\n` : '';
+  const pp = (p.details || '').match(/pp\. (\d+)–(\d+)/), vol = (p.details || '').match(/Vol\. (\d+)/), iss = (p.details || '').match(/\d\((\d+)\),|Issue (\d+)/);
+  const venueTag = { 'Journal Articles': 'citation_journal_title', 'Conference Papers': 'citation_conference_title', 'Book Chapters': 'citation_inbook_title' }[p.type];
+  page({
+    file: `papers/${p.slug}.html`, title: `${p.title} (${p.year}) | S. K. Mushahary`, type: 'article',
+    desc: clip(p.about ? text(p.about) : `${kind} by ${p.authors} (${p.year}), ${p.venue}. Details, links and discussion.`),
+    head: meta('citation_title', p.title) + authorList(p).map(a => meta('citation_author', a)).join('') + meta('citation_publication_date', p.year)
+      + meta(venueTag, p.venue) + meta('citation_volume', vol?.[1]) + meta('citation_issue', iss?.[1] || iss?.[2]) + meta('citation_firstpage', pp?.[1]) + meta('citation_lastpage', pp?.[2]) + meta('citation_doi', p.doi),
+    ld: { '@context': 'https://schema.org', '@type': p.type === 'Book Chapters' ? 'Chapter' : 'ScholarlyArticle', headline: p.title, name: p.title, datePublished: String(p.year),
+      author: authorList(p).map(a => ({ '@type': 'Person', name: a })), isPartOf: { '@type': p.type === 'Journal Articles' ? 'Periodical' : 'CreativeWork', name: p.venue }, ...(p.doi && { sameAs: 'https://doi.org/' + p.doi }) },
+    body: `<main class="paper">
+<p class="crumb"><a href="../index.html#publications">Publications</a></p>
+<h1>${esc(p.title)}</h1>
+<p class="p-auth">${authorsHTML(p)}</p>
+<p class="p-venue"><i>${esc(p.venue)}</i>${p.details ? ', ' + esc(p.details) : ''} (${p.year})</p>
+<p class="p-meta">${[kind, p.q, p.status, p.acc && 'Accepted on ' + p.acc].filter(Boolean).map(esc).join(' · ')}</p>
+${p.note ? `<p class="p-note">★ ${esc(p.note)}</p>` : ''}
+${p.doi || p.pdf ? `<p class="p-links">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">Read at the publisher (DOI)</a>` : ''}${p.pdf ? `<a href="${esc(p.pdf)}">PDF</a>` : ''}</p>` : ''}
+${p.about ? `<h2>About this work</h2>\n${p.about}` : ''}
+${p.theme ? `<p>Part of the theme <a href="../ideas.html#${p.theme}">${themeName[p.theme]}</a>.</p>` : ''}
+${discuss('paper-' + p.slug, p.title, `papers/${p.slug}.html`, 'Discuss this paper')}
+</main>`
+  });
+}
+
+// ---------- home ----------
+page({
+  file: 'index.html', nav: 'index.html', css: ['profile'], type: 'profile',
+  title: `${NAME}, PhD | CV, Structural Engineer and Researcher`,
+  desc: 'Dr Suman Kumar Mushahary, structural engineer and researcher in steel structures, fire, fatigue, stability and bridge health monitoring. Publications, talks and books.',
+  ld: { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: NAME, honorificSuffix: 'PhD', alternateName: ['Suman K. Mushahary', 'S. K. Mushahary', 'Suman M'],
+    jobTitle: 'Director', worksFor: { '@type': 'Organization', name: 'August Consulting Engineers' }, ...(base && { url: base + '/', image: base + '/img/suman-kumar-mushahary.jpg' }),
+    alumniOf: ['Indian Institute of Technology Madras', 'Indian Institute of Technology Guwahati'].map(name => ({ '@type': 'CollegeOrUniversity', name })),
+    knowsAbout: ['Steel structures', 'Structures in fire', 'Fatigue life assessment', 'Structural stability', 'Structural health monitoring'],
+    sameAs: ['https://orcid.org/0000-0001-7749-2865', 'https://scholar.google.com/citations?user=LPNoczYAAAAJ'] } },
+  body: '<div class="wrap">\n' + read('content/home.html').replace('{{PUBS}}', () => pubs)
+    .replace('{{BOOKS}}', () => books.map(b => `<div class="row"><div class="yr">${esc(b.status || b.meta.match(/\d{4}/)[0])}</div><div>
+<div class="what"><a class="title" href="books.html#${b.slug}">${esc(b.title)}</a></div>
+<div class="where">${esc(b.subtitle)}</div>
+<div class="desc">${esc(b.kind)}. By ${esc(b.by)}.</div></div></div>`).join('\n'))
+    .replace(/<details class="box" name="sec"( open)?>\s*<summary>([^<]+)/g, (m, o, t) => m.replace('<details', `<details id="${t.trim().toLowerCase().replace(/\W+/g, '-')}"`)) + '</div>'
+});
+
+// ---------- research ----------
+let k = 0;
+page({
+  file: 'ideas.html', nav: 'ideas.html', css: ['research'],
+  title: `Ideas and themes: steel in fire, fatigue, stability, bridges | ${NAME}`,
+  desc: 'The problems behind the research, and how each is being solved: steel in fire, fatigue life, column buckling without calibration constants, and old railway bridges.',
+  body: '<div class="wrap">\n' + read('content/ideas.html')
+    .replace(/((?:{{PAPER:[\w-]+}} ?)+)/g, m => `<p class="papers">Paper${m.split('PAPER').length > 2 ? 's' : ''}: ${[...m.matchAll(/PAPER:([\w-]+)/g)].map(([, s]) => { const p = papers.find(x => x.slug === s); return `<a href="papers/${p.slug}.html">${esc(p.title)}</a> (${esc(p.venue)}, ${p.year})`; }).join('; ')}</p>`)
+    .replace(/{{FIGS:(\w+)}}/g, (_, key) => figures[key].length ? `<div class="figs">${figures[key].map(f => `<figure><img src="${esc(drive(f.src))}" alt="${esc(f.caption)}" loading="lazy"><figcaption>${esc(f.caption)}</figcaption></figure>`).join('')}</div>` : '')
+    .replace(/{{DISCUSS}}/g, () => { const [id, name] = themes[k++]; return discuss('idea-' + id, name, `ideas.html#${id}`, 'Discuss these ideas'); }) + '</div>'
+});
+
+// ---------- books ----------
+const bookGroups = [...new Set(books.map(b => b.group))];
+page({
+  file: 'books.html', nav: 'books.html', css: ['books'], image: 'img/curse-of-competence-cover.jpg',
+  title: 'Books by Suman M, PhD: Curse of Competence and CFST Columns handbook',
+  desc: 'Curse of Competence, a novel by Suman M, PhD, and a design handbook on concrete filled steel tube (CFST) columns to IS 11384:2022. Read about them and join the discussion.',
+  ld: { '@context': 'https://schema.org', '@graph': books.filter(b => !b.status).map(b => ({ '@type': 'Book', name: b.title, alternativeHeadline: b.subtitle, author: { '@type': 'Person', name: NAME, alternateName: b.by }, sameAs: b.links.map(l => l.url) })) },
+  body: `<div class="wrap">
+<header><h1>Books</h1><p>Fiction and technical writing.</p></header>
+<div class="layout">
+<nav class="tabs" aria-label="Books">${bookGroups.map(g => `<div class="grp">${esc(g)}</div>` + books.filter(b => b.group === g).map(b =>
+    `<a class="tab" href="#${b.slug}">${b.cover ? `<img class="mini" src="${esc(drive(b.cover))}" alt="">` : '<span class="mini">BOOK</span>'}<span class="t">${esc(b.title)}<span class="s">${esc(b.status || b.kind)}</span></span></a>`).join('')).join('')}</nav>
+<main>${books.map(b => `<article class="panel" id="${b.slug}">
+<div class="book"><div class="cv">${b.cover ? `<img class="cover" src="${esc(drive(b.cover))}" alt="${esc(b.title)} cover">` : `<div class="cover ph">${esc(b.title)}<small>${esc(b.subtitle)}</small></div>`}</div>
+<div><div class="kind">${esc(b.kind)}</div><h2>${esc(b.title)}</h2><div class="sub">${esc(b.subtitle)}</div><div class="by">${esc(b.by)}</div>
+${b.status ? `<span class="status">${esc(b.status)}</span>` : ''}${b.meta ? `<div class="meta">${esc(b.meta)}</div>` : ''}
+${b.links.length ? `<div class="buy">${b.links.map((l, i) => `<a${i ? '' : ' class="primary"'} href="${esc(l.url)}">${esc(l.label)}</a>`).join('')}</div>` : ''}</div></div>
+<div class="desc">${b.description}</div>
+${discuss('book-' + b.slug, b.title, `books.html#${b.slug}`, 'Discuss this book')}
+</article>`).join('\n')}</main>
+</div>
+<footer>Last updated: November 2026</footer></div>`
+});
+
+// ---------- discussions ----------
+const open = discuss('open-ideas', 'Questions and new ideas', 'discussions.html', 'Questions and new ideas');
+const row = (id, note = '') => `<li><a href="${threads[id].href.split('#')[0]}#discuss-${id}">${esc(threads[id].title)}</a>${note ? ` <span>${esc(note)}</span>` : ''}</li>`;
+page({
+  file: 'discussions.html', nav: 'discussions.html',
+  title: `Discussions on papers, books and ideas | ${NAME}`,
+  desc: 'Ask questions and discuss the papers, books and research ideas of Dr Suman Kumar Mushahary, structural engineer and researcher.',
+  body: `<main class="paper hub"><h1>Discussions</h1>
+<p>Every paper, book and theme has its own discussion. Pick one below, or raise something new at the end of this page.</p>
+<h2>Ideas and themes</h2><ul>${themes.map(t => row('idea-' + t[0])).join('')}</ul>
+<h2>Books</h2><ul>${books.map(b => row('book-' + b.slug, b.status || b.kind)).join('')}</ul>
+<h2>Papers</h2><ul>${papers.map(p => row('paper-' + p.slug, `${p.venue}, ${p.year}`)).join('')}</ul>
+${open}</main>`
+});
+
+if (cfg.approveFirst) page({ file: 'moderate.html', index: false, title: 'Approve comments', desc: 'Private page for the site owner.', body: '<main class="paper"><h1>Approve comments</h1><div id="moderate"></div></main>' });
+page({ file: '404.html', index: false, title: 'Page not found', desc: 'Page not found.', body: '<main class="paper"><h1>Page not found</h1><p>This page doesn’t exist or has moved. Go to the <a href="index.html">home page</a>.</p></main>' });
+
+// ---------- shared files ----------
+for (const f of fs.readdirSync(new URL('static', import.meta.url))) fs.copyFileSync(new URL('static/' + f, import.meta.url), new URL('docs/assets/' + f, import.meta.url));
+write('assets/config.js', `window.SITE = ${JSON.stringify({ preview: cfg.preview, approveFirst: cfg.approveFirst, ownerEmail: cfg.ownerEmail.toLowerCase(), providers: cfg.providers, firebase: cfg.firebase, threads })};\n`);
+write('.nojekyll', '');
+// The database rules follow the approveFirst setting; publish them again in Firebase after changing it
+fs.writeFileSync(new URL('firestore.rules', import.meta.url), read('firestore.rules').replace(/return '(approved|pending)'; \/\/ set by build/, `return '${cfg.approveFirst ? 'pending' : 'approved'}'; // set by build`));
+if (base) {
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
+}
+console.log(`${pages.length} searchable pages, ${Object.keys(threads).length} discussions`);

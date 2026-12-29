@@ -1,0 +1,10 @@
+{
+  "siteUrl": "https://sumankmushahary.github.io",
+  "preview": false,
+  "approveFirst": false,
+  "ownerEmail": "SumanKMushahary@gmail.com",
+  "analyticsId": "G-L74BWKC03D",
+  "searchConsoleToken": "",
+  "providers": ["google"],
+  "firebase": null
+}
