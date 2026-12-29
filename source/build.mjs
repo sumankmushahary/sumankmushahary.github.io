@@ -1,8 +1,8 @@
-// Turns content/ into the finished website in docs/. Run: node build.mjs
+// Turns content/ into the finished website in the folder above. Run: node source/build.mjs
 import fs from 'node:fs';
 import { bridge, figs } from './drawings.mjs';
 const read = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
-const write = (f, t) => fs.writeFileSync(new URL('docs/' + f, import.meta.url), t);
+const write = (f, t) => fs.writeFileSync(new URL('../' + f, import.meta.url), t);
 const cfg = JSON.parse(read('site.config.json'));
 const papers = JSON.parse(read('content/papers.json'));
 const books = JSON.parse(read('content/books.json'));
@@ -13,9 +13,9 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const text = h => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const clip = (s, n = 158) => s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…';
 const drive = u => { const m = u.match(/drive\.google\.com.*?(?:\/d\/|[?&]id=)([\w-]+)/); return m ? `https://lh3.googleusercontent.com/d/${m[1]}` : u; };
-for (const f of ['research.html', 'moderate.html', 'papers']) fs.rmSync(new URL('docs/' + f, import.meta.url), { force: true, recursive: true });
+for (const f of ['research.html', 'moderate.html', 'papers']) fs.rmSync(new URL('../' + f, import.meta.url), { force: true, recursive: true });
 if (new Set(papers.map(p => p.page)).size !== papers.length) throw new Error('two papers share a page address');
-for (const d of ['assets']) fs.mkdirSync(new URL('docs/' + d, import.meta.url), { recursive: true });
+for (const d of ['assets']) fs.mkdirSync(new URL('../' + d, import.meta.url), { recursive: true });
 
 const themes = [
   ['fire', 'Steel in Fire: Materials and Connections'], ['fatigue', 'Fatigue Life Assessment'],
@@ -223,7 +223,7 @@ if (cfg.approveFirst) page({ file: 'moderate.html', index: false, title: 'Approv
 page({ file: '404.html', index: false, title: 'Page not found', desc: 'Page not found.', body: '<main class="paper"><h1>Page not found</h1><p>This page doesn’t exist or has moved. Go to the <a href="index.html">home page</a>.</p></main>' });
 
 // ---------- shared files ----------
-for (const f of fs.readdirSync(new URL('static', import.meta.url))) fs.copyFileSync(new URL('static/' + f, import.meta.url), new URL('docs/assets/' + f, import.meta.url));
+for (const f of fs.readdirSync(new URL('static', import.meta.url))) fs.copyFileSync(new URL('static/' + f, import.meta.url), new URL('../assets/' + f, import.meta.url));
 write('assets/config.js', `window.SITE = ${JSON.stringify({ preview: cfg.preview, approveFirst: cfg.approveFirst, ownerEmail: cfg.ownerEmail.toLowerCase(), providers: cfg.providers, firebase: cfg.firebase, threads })};\n`);
 write('.nojekyll', '');
 // The database rules follow the approveFirst setting; publish them again in Firebase after changing it
