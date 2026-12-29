@@ -26,10 +26,10 @@ export const figs = {
     const T = t => t < .38 ? 1 - Math.pow(1 - t / .38, 2.4) : Math.pow(1 - (t - .38) / .62, 1.25);
     const p = (a, b) => line(range(a, b, 40).map(t => [40 + t * 262, 148 - T(t) * 116]));
     return frame('Temperature rising and then falling during a fire', 'Time', 'Temperature',
-      `<path class="f-base" d="${p(0, .38)}"/><path class="f-hot" d="${p(.38, 1)}"/><text x="86" y="122">Heating</text><text class="f-key" x="196" y="62">Cooling: the gap</text>`);
+      `<path class="f-base" d="${p(0, .38)}"/><path class="f-hot" d="${p(.38, 1)}"/><text x="86" y="122">Heating</text><text class="f-key" x="206" y="66">Cooling</text>`);
   },
   fatigue: () => frame('Measured fatigue curve lying above the code curve', 'Number of cycles', 'Stress range',
-    `<path class="f-base" d="M50 58L290 142"/><path class="f-hot" d="M50 30L290 74"/><text class="f-key" x="176" y="40">Measured</text><text x="82" y="116">Code category</text>`),
+    `<path class="f-base" d="M50 58L290 142"/><path class="f-hot" d="M50 30L290 74"/><text class="f-key" x="176" y="40">Measured</text><text x="50" y="128">Code category</text>`),
   stability: () => {                                    // Perry form, normalised: perfect column and EC3 curve a
     const X = l => 40 + l * 131, Y = s => 148 - s * 112;
     const real = l => { const e = 1 / (l * l), b = 1 + e * (1 + .21 * Math.max(0, l - .2)); return (b - Math.sqrt(b * b - 4 * e)) / 2; };
