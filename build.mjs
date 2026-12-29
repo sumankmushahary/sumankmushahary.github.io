@@ -1,5 +1,6 @@
 // Turns content/ into the finished website in docs/. Run: node build.mjs
 import fs from 'node:fs';
+import { bridge, figs } from './drawings.mjs';
 const read = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 const write = (f, t) => fs.writeFileSync(new URL('docs/' + f, import.meta.url), t);
 const cfg = JSON.parse(read('site.config.json'));
@@ -33,12 +34,13 @@ const discuss = (id, title, href, heading = 'Discussion') => {
 };
 
 const pages = [];
-function page({ file, title, desc, body, css = [], ld, head = '', nav = '', index = true, image = 'img/suman-kumar-mushahary.jpg', type = 'website' }) {
+const splitHeader = h => { const i = h.indexOf('</header>') + 9; return [h.slice(0, i), h.slice(i)]; };
+function page({ file, title, desc, body, css = [], ld, head = '', nav = '', band = '', cls = '', index = true, image = 'img/suman-kumar-mushahary.jpg', type = 'website' }) {
   const up = file.includes('/') ? '../' : '';
   const url = base && `${base}/${file === 'index.html' ? '' : file}`;
   const item = (f, t) => `<a href="${up}${f}"${nav === f ? ' aria-current="page"' : ''}>${t}</a>`;
   let html = `<!DOCTYPE html>
-<html lang="en">
+<html lang="en"${cfg.look ? ` data-look="${cfg.look}"` : ''}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -49,13 +51,15 @@ ${index ? '' : '<meta name="robots" content="noindex">\n'}${url && index ? `<lin
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="${type}">
 ${file === 'index.html' && cfg.searchConsoleToken ? `<meta name="google-site-verification" content="${esc(cfg.searchConsoleToken)}">\n` : ''}${head}${css.map(c => `<link rel="stylesheet" href="${up}assets/${c}.css">\n`).join('')}<link rel="stylesheet" href="${up}assets/site.css">
+<link rel="stylesheet" href="${up}assets/look.css">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}${!cfg.preview && cfg.analyticsId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${cfg.analyticsId}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${cfg.analyticsId}');</script>\n` : ''}</head>
-<body>
+<body${cls ? ` class="${cls}"` : ''}>
 <div class="sitebar"><nav aria-label="Main">
 <a class="brand" href="${up}index.html">${NAME}</a>
 <span class="menu">${item('index.html', 'CV')}${item('ideas.html', 'Ideas &amp; Themes')}${item('books.html', 'Books')}${item('discussions.html', 'Discussions')}</span>
 </nav></div>
+${band ? `<div class="band">${band}</div>` : ''}
 ${body}
 <script src="${up}assets/config.js"></script>
 <script src="${up}assets/site.js"></script>
@@ -104,14 +108,14 @@ for (const p of papers) {
       + meta(venueTag, p.venue) + meta('citation_volume', vol?.[1]) + meta('citation_issue', iss?.[1] || iss?.[2]) + meta('citation_firstpage', pp?.[1]) + meta('citation_lastpage', pp?.[2]) + meta('citation_doi', p.doi),
     ld: { '@context': 'https://schema.org', '@type': p.type === 'Book Chapters' ? 'Chapter' : 'ScholarlyArticle', headline: p.title, name: p.title, datePublished: String(p.year),
       author: authorList(p).map(a => ({ '@type': 'Person', name: a })), isPartOf: { '@type': p.type === 'Journal Articles' ? 'Periodical' : 'CreativeWork', name: p.venue }, ...(p.doi && { sameAs: 'https://doi.org/' + p.doi }) },
-    body: `<main class="paper">
-<p class="crumb"><a href="../index.html#publications">Publications</a></p>
+    band: `<div class="in long"><p class="crumb"><a href="../index.html#publications">Publications</a></p>
 <h1>${esc(p.title)}</h1>
 <p class="p-auth">${authorsHTML(p)}</p>
 <p class="p-venue"><i>${esc(p.venue)}</i>${p.details ? ', ' + esc(p.details) : ''} (${p.year})</p>
 <p class="p-meta">${[kind, p.q, p.status, p.acc && 'Accepted on ' + p.acc].filter(Boolean).map(esc).join(' · ')}</p>
 ${p.note ? `<p class="p-note">★ ${esc(p.note)}</p>` : ''}
-${p.doi || p.pdf ? `<p class="p-links">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">Read at the publisher (DOI)</a>` : ''}${p.pdf ? `<a href="${esc(p.pdf)}">PDF</a>` : ''}</p>` : ''}
+${p.doi || p.pdf ? `<p class="p-links">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">Read at the publisher (DOI)</a>` : ''}${p.pdf ? `<a href="${esc(p.pdf)}">PDF</a>` : ''}</p>` : ''}</div>`,
+    body: `<main class="paper">
 ${p.about ? `<h2>About this work</h2>\n${p.about}` : ''}
 ${p.theme ? `<p>Part of the theme <a href="../ideas.html#${p.theme}">${themeName[p.theme]}</a>.</p>` : ''}
 ${discuss('paper-' + p.slug, p.title, `papers/${p.slug}.html`, 'Discuss this paper')}
@@ -120,6 +124,10 @@ ${discuss('paper-' + p.slug, p.title, `papers/${p.slug}.html`, 'Discuss this pap
 }
 
 // ---------- home ----------
+const [homeHead, homeRest] = splitHeader(read('content/home.html'));
+const ideasSrc = read('content/ideas.html');
+const shortName = { fire: 'Steel in fire', fatigue: 'Fatigue life', stability: 'Column buckling', monitoring: 'Bridge monitoring' };
+const problem = id => ideasSrc.slice(ideasSrc.indexOf(`id="${id}"`)).match(/<small>(.*?)<\/small>/)[1];
 page({
   file: 'index.html', nav: 'index.html', css: ['profile'], type: 'profile',
   title: `${NAME}, PhD | CV, Structural Engineer and Researcher`,
@@ -129,7 +137,9 @@ page({
     alumniOf: ['Indian Institute of Technology Madras', 'Indian Institute of Technology Guwahati'].map(name => ({ '@type': 'CollegeOrUniversity', name })),
     knowsAbout: ['Steel structures', 'Structures in fire', 'Fatigue life assessment', 'Structural stability', 'Structural health monitoring'],
     sameAs: ['https://orcid.org/0000-0001-7749-2865', 'https://scholar.google.com/citations?user=LPNoczYAAAAJ'] } },
-  body: '<div class="wrap">\n' + read('content/home.html').replace('{{PUBS}}', () => pubs)
+  cls: 'home', band: homeHead + bridge(),
+  body: `<section class="themes"><div class="in"><h2>How much capacity and life does a real steel structure actually have?</h2><ul>${Object.keys(figs).map(id => `<li><a href="ideas.html#${id}">${figs[id]()}<b>${shortName[id]}</b><span>${problem(id)}</span></a></li>`).join('')}</ul></div></section>
+<div class="wrap">\n` + homeRest.replace('{{PUBS}}', () => pubs)
     .replace('{{BOOKS}}', () => books.map(b => `<div class="row"><div class="yr">${esc(b.status || b.meta.match(/\d{4}/)[0])}</div><div>
 <div class="what"><a class="title" href="books.html#${b.slug}">${esc(b.title)}</a></div>
 <div class="where">${esc(b.subtitle)}</div>
@@ -143,7 +153,9 @@ page({
   file: 'ideas.html', nav: 'ideas.html', css: ['research'],
   title: `Ideas and themes: steel in fire, fatigue, stability, bridges | ${NAME}`,
   desc: 'The problems behind the research, and how each is being solved: steel in fire, fatigue life, column buckling without calibration constants, and old railway bridges.',
-  body: '<div class="wrap">\n' + read('content/ideas.html')
+  band: splitHeader(ideasSrc)[0],
+  body: '<div class="wrap">\n' + splitHeader(ideasSrc)[1]
+    .replace(/(<details id="(\w+)"[\s\S]*?<h3>The problem<\/h3>\s*)(<p class="lead">[\s\S]*?<\/p>)/g, (m, a, id, p) => figs[id] ? `${a}<div class="prob">${p}<figure>${figs[id]()}<figcaption>Schematic, not test data.</figcaption></figure></div>` : m)
     .replace(/((?:{{PAPER:[\w-]+}} ?)+)/g, m => `<p class="papers">Paper${m.split('PAPER').length > 2 ? 's' : ''}: ${[...m.matchAll(/PAPER:([\w-]+)/g)].map(([, s]) => { const p = papers.find(x => x.slug === s); return `<a href="papers/${p.slug}.html">${esc(p.title)}</a> (${esc(p.venue)}, ${p.year})`; }).join('; ')}</p>`)
     .replace(/{{FIGS:(\w+)}}/g, (_, key) => figures[key].length ? `<div class="figs">${figures[key].map(f => `<figure><img src="${esc(drive(f.src))}" alt="${esc(f.caption)}" loading="lazy"><figcaption>${esc(f.caption)}</figcaption></figure>`).join('')}</div>` : '')
     .replace(/{{DISCUSS}}/g, () => { const [id, name] = themes[k++]; return discuss('idea-' + id, name, `ideas.html#${id}`, 'Discuss these ideas'); }) + '</div>'
@@ -156,8 +168,8 @@ page({
   title: 'Books by Suman M, PhD: Curse of Competence and CFST Columns handbook',
   desc: 'Curse of Competence, a novel by Suman M, PhD, and a design handbook on concrete filled steel tube (CFST) columns to IS 11384:2022. Read about them and join the discussion.',
   ld: { '@context': 'https://schema.org', '@graph': books.filter(b => !b.status).map(b => ({ '@type': 'Book', name: b.title, alternativeHeadline: b.subtitle, author: { '@type': 'Person', name: NAME, alternateName: b.by }, sameAs: b.links.map(l => l.url) })) },
+  cls: 'books', band: '<header><h1>Books</h1><p>Fiction and technical writing.</p></header>',
   body: `<div class="wrap">
-<header><h1>Books</h1><p>Fiction and technical writing.</p></header>
 <div class="layout">
 <nav class="tabs" aria-label="Books">${bookGroups.map(g => `<div class="grp">${esc(g)}</div>` + books.filter(b => b.group === g).map(b =>
     `<a class="tab" href="#${b.slug}">${b.cover ? `<img class="mini" src="${esc(drive(b.cover))}" alt="">` : '<span class="mini">BOOK</span>'}<span class="t">${esc(b.title)}<span class="s">${esc(b.status || b.kind)}</span></span></a>`).join('')).join('')}</nav>
@@ -180,8 +192,8 @@ page({
   file: 'discussions.html', nav: 'discussions.html',
   title: `Discussions on papers, books and ideas | ${NAME}`,
   desc: 'Ask questions and discuss the papers, books and research ideas of Dr Suman Kumar Mushahary, structural engineer and researcher.',
-  body: `<main class="paper hub"><h1>Discussions</h1>
-<p>Every paper, book and theme has its own discussion. Pick one below, or raise something new at the end of this page.</p>
+  band: '<div class="in"><h1>Discussions</h1><p>Every paper, book and theme has its own discussion. Pick one below, or raise something new at the end of this page.</p></div>',
+  body: `<main class="paper hub">
 <h2>Ideas and themes</h2><ul>${themes.map(t => row('idea-' + t[0])).join('')}</ul>
 <h2>Books</h2><ul>${books.map(b => row('book-' + b.slug, b.status || b.kind)).join('')}</ul>
 <h2>Papers</h2><ul>${papers.map(p => row('paper-' + p.slug, `${p.venue}, ${p.year}`)).join('')}</ul>
