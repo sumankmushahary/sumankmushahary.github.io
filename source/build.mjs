@@ -155,7 +155,7 @@ page({
     jobTitle: 'Director', worksFor: { '@type': 'Organization', name: 'August Consulting Engineers' }, ...(base && { url: base + '/', image: base + '/img/suman-kumar-mushahary.jpg' }),
     alumniOf: ['Indian Institute of Technology Madras', 'Indian Institute of Technology Guwahati'].map(name => ({ '@type': 'CollegeOrUniversity', name })),
     knowsAbout: ['Steel structures', 'Structures in fire', 'Fatigue life assessment', 'Structural stability', 'Structural health monitoring'],
-    sameAs: ['https://orcid.org/0000-0001-7749-2865', 'https://scholar.google.com/citations?user=LPNoczYAAAAJ'] } },
+    sameAs: ['https://orcid.org/0000-0001-7749-2865', 'https://scholar.google.com/citations?user=LPNoczYAAAAJ', 'https://www.linkedin.com/in/suman-mushahary-85125437/'] } },
   cls: 'home', band: homeHead + bridge(),
   body: `<section class="themes"><div class="in"><h2>How much capacity and life does a real structure actually have?</h2><ul>${themes.map(([id]) => `<li><a href="ideas.html#${id}">${figs[id]()}<b>${themeName[id]}</b><span>${problem(id)}</span></a></li>`).join('')}</ul></div></section>
 <div class="wrap">\n` + homeRest.replace('{{PUBS}}', () => pubs)
