@@ -164,3 +164,5 @@ a.title:hover, .side a:hover b, .hub li a:hover { text-decoration-color:currentC
 .theme-nav a[aria-current], .tab.active .t { color:var(--ink); }
 .side .more { display:block; padding:12px 4px 4px; font-weight:600; color:var(--accent); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; } #pubs h4 { color:var(--ink); } .cite span a { color:var(--accent); text-decoration-thickness:1px; text-underline-offset:3px; } .side li:last-child { border-bottom:1px solid var(--line); }
 @media (max-width:999px) { .side h2 { color:var(--accent); } }
+.ans p + p, .ans .draw + p { margin-top:10px; } .ans .draw { width:min(230px,44%); margin:4px 0 8px 20px; }
+@media (max-width:600px) { .ans .draw { width:auto; margin:10px 0; } }

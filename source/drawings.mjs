@@ -36,7 +36,14 @@ export const figs = {
   },
   fatigue: () => frame('Measured fatigue curve lying above the code curve', 'Number of cycles', 'Stress range',
     `<path class="f-base" d="M50 58L290 142"/><path class="f-hot" d="M50 30L290 74"/><text class="f-key" x="176" y="40">Measured</text><text x="50" y="128">Code category</text>`),
-  stability: () => {                                    // Perry form, normalised: perfect column and EC3 curve a
+  stability: () => {                                    // stress-strain curves of different materials
+    const p = (a, b, f) => line(range(a, b, 50).map(e => [40 + e * 256, 148 - f(e) * 118]));
+    const mild = e => e < .035 ? e / .035 * .4 : e < .2 ? .4 : .4 + .17 * (1 - Math.pow(1 - (e - .2) / .55, 2));
+    const round = (E, s, h) => e => s * (1 - Math.exp(-E * e)) + h * e;
+    return frame('Stress-strain curves: ordinary steel with a yield plateau, a very ductile material and a stronger, less ductile one', 'Strain', 'Stress',
+      `<path class="f-base" d="${p(0, .75, mild)}"/><path class="f-hot" d="${p(0, 1, round(28, .5, .22))}"/><path class="f-hot" d="${p(0, .24, round(26, .9, .1))}"/><text class="f-key" x="110" y="42">Low ductility</text><text class="f-key" x="196" y="58">High ductility</text><text x="112" y="122">Ordinary steel</text>`);
+  },
+  column: () => {                                    // Perry form, normalised: perfect column and EC3 curve a
     const X = l => 40 + l * 131, Y = s => 148 - s * 112;
     const real = l => { const e = 1 / (l * l), b = 1 + e * (1 + .21 * Math.max(0, l - .2)); return (b - Math.sqrt(b * b - 4 * e)) / 2; };
     return frame('Column strength falling with slenderness, for a perfect and a real column', 'Slenderness', 'Strength',

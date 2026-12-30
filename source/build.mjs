@@ -180,6 +180,7 @@ page({
   body: `<div class="wrap tp">\n<nav class="theme-nav" aria-label="Themes">${themes.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('')}</nav>\n<div>` + splitHeader(ideasSrc)[1]
     .replace(/<details id="(\w+)" class="box"|(<h3>How the question arose)(?=<\/h3>)|{{DRAW}}/g, (m, id, h) => { if (id) { now = id; return m; } if (h) return h + share(now); return `<figure class="draw">${figs[now]()}<figcaption>Schematic, not test data.</figcaption></figure>`; })
     .replace(/((?:{{PAPER:[\w-]+}})+)/g, m => [...m.matchAll(/PAPER:([\w-]+)/g)].map(([, s]) => { const p = papers.find(x => x.slug === s); if (!p) throw new Error('no paper ' + s); used.add(s); return `<p class="cite"><span><a href="${p.page}.html"><i>${esc(p.venue)}</i>, ${p.year}</a></span>${icon('page', p.page + '.html', 'Open the paper: ' + p.title)}</p>`; }).join(''))
+    .replace('{{COLUMN}}', () => `<figure class="draw">${figs.column()}<figcaption>Schematic, not test data.</figcaption></figure>`)
     .replace(/{{FIGS:(\w+)}}/g, (_, key) => figures[key].length ? `<div class="figs">${figures[key].map(f => `<figure><img src="${esc(drive(f.src))}" alt="${esc(f.caption)}" loading="lazy"><figcaption>${esc(f.caption)}</figcaption></figure>`).join('')}</div>` : '')
     .replace(/{{DISCUSS}}/g, () => { const [id, name] = themes[k++]; shortLink(id, name, text(problem(id)), `ideas.html#${id}`); return discuss('idea-' + id, name, `ideas.html#${id}`, 'Discuss this theme'); }) + '</div></div>'
 });
