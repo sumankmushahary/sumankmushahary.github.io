@@ -2,7 +2,7 @@
 // change what is decided by firestore.rules, not by this file.
 const S = window.SITE, MAX = 3000;
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(Boolean)); return n; };
-const prefix = document.querySelector('script[type=module][src$="comments.js"]').getAttribute('src').replace('assets/comments.js', '');
+const prefix = document.querySelector('script[type=module][src*="assets/comments.js"]').getAttribute('src').replace(/assets\/comments\.js.*/, '');
 
 // ---- Real store: Firebase ----
 async function firebaseStore() {

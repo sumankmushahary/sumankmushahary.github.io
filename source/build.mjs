@@ -1,5 +1,6 @@
 // Turns content/ into the finished website in the folder above. Run: node source/build.mjs
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { bridge, figs } from './drawings.mjs';
 const read = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
 const write = (f, t) => fs.writeFileSync(new URL('../' + f, import.meta.url), t);
@@ -158,7 +159,7 @@ page({
     sameAs: ['https://orcid.org/0000-0001-7749-2865', 'https://scholar.google.com/citations?user=LPNoczYAAAAJ', 'https://www.linkedin.com/in/suman-mushahary-85125437/'] } },
   cls: 'home', band: homeHead + bridge(),
   body: `<div class="wrap home-grid">
-<details class="side" open><summary><h2>Research themes</h2></summary><p>How much capacity and life does a real structure actually have?</p><ul>${themes.map(([id]) => `<li><a href="ideas.html#${id}">${figs[id]()}<span><b>${themeName[id]}</b>${problem(id)}</span></a></li>`).join('')}</ul></details>
+<details class="side" open><summary><h2>Research themes</h2></summary><ul>${themes.map(([id]) => `<li><a href="ideas.html#${id}"><b>${themeName[id]}</b>${figs[id]()}</a></li>`).join('')}</ul></details>
 <div class="cv-col">
 ` + homeRest.replace('{{PUBS}}', () => pubs)
     .replace('{{BOOKS}}', () => books.map(b => `<div class="row"><div class="yr">${esc(b.status || b.meta.match(/\d{4}/)[0])}</div><div>
@@ -236,6 +237,10 @@ write('assets/config.js', `window.SITE = ${JSON.stringify({ preview: cfg.preview
 write('.nojekyll', '');
 // The database rules follow the approveFirst setting; publish them again in Firebase after changing it
 fs.writeFileSync(new URL('firestore.rules', import.meta.url), read('firestore.rules').replace(/return '(approved|pending)'; \/\/ set by build/, `return '${cfg.approveFirst ? 'pending' : 'approved'}'; // set by build`));
+// Browsers keep old copies of the shared files for a while. A mark that changes with the content makes them fetch new ones at once
+const dir = new URL('../', import.meta.url), marks = {};
+for (const f of fs.readdirSync(new URL('assets/', dir))) marks[f] = createHash('sha256').update(fs.readFileSync(new URL('assets/' + f, dir))).digest('hex').slice(0, 8);
+for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html'))) { const u = new URL(f, dir), h = fs.readFileSync(u, 'utf8'); fs.writeFileSync(u, h.replace(/((?:src|href)="assets\/([\w-]+\.(?:css|js)))"/g, (m, a, n) => `${a}?v=${marks[n]}"`)); }
 if (base) {
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
