@@ -25,6 +25,11 @@
   };
   tabs.forEach(t => t.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', t.hash); showBook(document.getElementById(t.hash.slice(1))); }));
   addEventListener('hashchange', go); go();
+  // The email address is put together only when the icon is pressed, so it is not written on the page
+  document.querySelectorAll('button.mail').forEach(b => {
+    b.hidden = false;
+    b.onclick = () => { location.href = 'mailto:' + b.dataset.u + '@' + b.dataset.d; };
+  });
   // Link icons copy the short address; without clipboard access they simply open it
   const said = Object.assign(document.createElement('span'), { className: 'said', role: 'status' });
   document.querySelectorAll('a[data-copy]').forEach(a => a.addEventListener('click', async e => {

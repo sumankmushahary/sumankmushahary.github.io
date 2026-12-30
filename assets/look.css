@@ -144,3 +144,5 @@ footer { border-top:0; font-size:.95rem; }
 .strip-btn svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
 @media (max-width:600px) { .strip { height:230px; } .strip-btn { right:10px; bottom:10px; } }
 @media print { .strip { display:none; } }
+.mail { display:inline-grid; place-items:center; width:46px; padding:0; background:none; color:var(--on); border:1px solid var(--on2); border-radius:var(--r); cursor:pointer; } .mail[hidden] { display:none; }
+.mail svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; } .mail:hover { background:var(--on); color:var(--band); }

@@ -106,12 +106,13 @@
   </div>
 </details>
 <details id="stability" class="box" name="sec">
-  <summary><span>Unified member capacity for any material<small>Can one equation give column strength without a constant fitted to tests?</small></span></summary>
+  <summary><span>Unified member capacity for any material<small>Can one closed-form equation give the capacity of a member in any material?</small></span></summary>
   <div class="body split">
     <div class="tell">
     <h3>How the question arose</h3>
     {{DRAW}}
-    <p class="lead">Every major steel code (EN 1993-1-1, IS 800, AISC 360, AS 4100) predicts column strength with a curve whose shape is set by a constant fitted to column tests: <i>α</i>, <i>α<sub>b</sub></i>, or 0.658/0.877.</p>
+    <p class="lead">The aim is a closed-form equation that takes the properties of any material and gives the capacity of a member made from it: columns, beams and others.</p>
+    <p>Today each material needs its own fitted rule. Columns show the problem clearly. Every major steel code (EN 1993-1-1, IS 800, AISC 360, AS 4100) predicts their strength with a curve whose shape is set by a constant fitted to column tests: <i>α</i>, <i>α<sub>b</sub></i>, or 0.658/0.877.</p>
     <p>The mechanics behind it goes back to Ayrton and Perry (1886). Their derivation linearised the second-order amplification, the error showed up against tests, and Robertson replaced the physical imperfection with a calibrated factor. Every new material since then has needed years of column testing to re-fit that constant.</p>
     {{FIGS:stability}}
     <h3>What each paper tries to answer</h3>
@@ -120,7 +121,7 @@
         <div class="mark"><b>GE-1</b><span>2026</span></div>
         <div class="ans">
           <h4>Can column strength be derived without a fitted constant?</h4>
-          <p>Whether column strength can come from mechanics alone. The Geometric Equilibrium (GE) framework keeps the second-order amplification <b>exact</b> and carries geometric imperfection and residual stress as <b>measurable physical inputs</b>, and the material enters only through four coupon properties: <i>E</i>, <i>f<sub>y</sub></i>, <i>f<sub>u</sub></i> and <i>ε<sub>u</sub></i>. It is checked against column tests on carbon, high-strength and stainless steels, and against the code curves.</p>
+          <p>Whether a closed-form equation for column strength can come from mechanics alone, starting with the column as the first member. The Geometric Equilibrium (GE) framework keeps the second-order amplification <b>exact</b> and carries geometric imperfection and residual stress as <b>measurable physical inputs</b>, and the material enters only through four coupon properties: <i>E</i>, <i>f<sub>y</sub></i>, <i>f<sub>u</sub></i> and <i>ε<sub>u</sub></i>. It is checked against column tests on carbon, high-strength and stainless steels, and against the code curves.</p>
 <details class="deriv"><summary>The derivation in five steps</summary>
 <div class="math">
       <div class="lbl"><span class="step">1</span>Residual stress becomes an equivalent bow, added to the geometric imperfection</div>
