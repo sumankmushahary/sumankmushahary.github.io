@@ -2,6 +2,19 @@
 {
   const boxes = [...document.querySelectorAll('details.box')];
   boxes.forEach(d => d.addEventListener('toggle', () => { if (d.open && d.hasAttribute('name')) boxes.forEach(o => { if (o !== d) o.open = false; }); }));
+  // Themes page on a wide screen: the list on the left picks the one theme shown in the middle
+  const wide = matchMedia('(min-width:1000px)'), picks = [...document.querySelectorAll('.theme-nav a')];
+  if (picks.length) {
+    document.querySelector('.tp').classList.add('on');
+    const mark = () => picks.forEach(a => { document.getElementById(a.hash.slice(1)).open ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+    boxes.forEach(d => { d.addEventListener('toggle', mark); d.querySelector('summary').addEventListener('click', e => { if (wide.matches) e.preventDefault(); }); });
+    const one = () => { if (wide.matches && !boxes.some(d => d.open)) boxes[0].open = true; };
+    wide.addEventListener('change', one); one(); if (!wide.matches && !location.hash) boxes.forEach(d => { d.open = false; }); mark();
+    picks.forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', a.hash); const d = document.getElementById(a.hash.slice(1)); boxes.forEach(o => { o.open = o === d; }); if (d.getBoundingClientRect().top < 0) d.scrollIntoView(); }));
+  }
+  // Themes beside the CV: always open on a wide screen, folded on a phone
+  const side = document.querySelector('details.side');
+  if (side) { const fit = () => { side.open = wide.matches; }; wide.addEventListener('change', fit); fit(); side.querySelector('summary').addEventListener('click', e => { if (wide.matches) e.preventDefault(); }); }
   const all = document.getElementById('open-all');
   if (all) {
     all.hidden = false;

@@ -1,5 +1,5 @@
 // The moving banner on the first page: a goods train crosses the bridge, its axles load the girder (stress
-// contour and a growing fatigue crack), the girder turns white, fire takes over, then everything cools to red.
+// contour and stress history), the girder turns white, fire takes over, then everything cools to red.
 // Schematic. Drawn in code, so there is no video to download. The still drawing stays if motion is not wanted.
 (() => {
   const still = document.querySelector('svg.bridge');
@@ -112,12 +112,6 @@
     const rail = (y, w) => path(() => { cx.moveTo(x0, y); for (const s of [L]) for (let i = 0; i <= 24; i++) { const x = s + SPAN * i / 24; if (x > x0 && x < x1) cx.lineTo(x, y + drop(x)); } cx.lineTo(x1, y); }, w);
     path(() => { for (let x = 20 * Math.ceil(x0 / 20); x < x1; x += 20) { cx.moveTo(x, TOP + drop(x)); cx.lineTo(x, BOT + drop(x)); } }, 1, .75);
     [DECK, TOP, BOT, LOW].forEach(y => rail(y, 2));
-
-    // fatigue crack from the bottom flange, growing with each wagon
-    const cr = ease(t, 6, 11) * (1 - ease(t, 18.5, 20));
-    if (cr > .01) { const pts = [[0, 0], [1.6, -3.4], [-.4, -6.2], [1.8, -9.6], [.4, -12.4], [2.4, -15.5]], n = cr * (pts.length - 1), X = MID + 7, Y = LOW + drop(MID);
-      cx.beginPath(); cx.moveTo(X, Y); for (let i = 1; i <= Math.ceil(n); i++) { const k = Math.min(1, n - i + 1), a = pts[i - 1], b = pts[i]; cx.lineTo(X + mix(a[0], b[0], k), Y + mix(a[1], b[1], k)); }
-      cx.lineJoin = cx.lineCap = 'round'; cx.lineWidth = 1.5; cx.strokeStyle = '#3a0a05'; cx.stroke(); cx.lineCap = 'butt'; }
 
     // train
     if (f - 170 - WAGONS * PITCH < x1 && t < 14) {

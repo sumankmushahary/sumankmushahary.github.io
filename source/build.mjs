@@ -157,13 +157,15 @@ page({
     knowsAbout: ['Steel structures', 'Structures in fire', 'Fatigue life assessment', 'Structural stability', 'Structural health monitoring'],
     sameAs: ['https://orcid.org/0000-0001-7749-2865', 'https://scholar.google.com/citations?user=LPNoczYAAAAJ', 'https://www.linkedin.com/in/suman-mushahary-85125437/'] } },
   cls: 'home', band: homeHead + bridge(),
-  body: `<section class="themes"><div class="in"><h2>How much capacity and life does a real structure actually have?</h2><ul>${themes.map(([id]) => `<li><a href="ideas.html#${id}">${figs[id]()}<b>${themeName[id]}</b><span>${problem(id)}</span></a></li>`).join('')}</ul></div></section>
-<div class="wrap">\n` + homeRest.replace('{{PUBS}}', () => pubs)
+  body: `<div class="wrap home-grid">
+<details class="side" open><summary><h2>Research themes</h2></summary><p>How much capacity and life does a real structure actually have?</p><ul>${themes.map(([id]) => `<li><a href="ideas.html#${id}">${figs[id]()}<span><b>${themeName[id]}</b>${problem(id)}</span></a></li>`).join('')}</ul></details>
+<div class="cv-col">
+` + homeRest.replace('{{PUBS}}', () => pubs)
     .replace('{{BOOKS}}', () => books.map(b => `<div class="row"><div class="yr">${esc(b.status || b.meta.match(/\d{4}/)[0])}</div><div>
 <div class="what"><a class="title" href="books.html#${b.slug}">${esc(b.title)}</a></div>
 <div class="where">${esc(b.subtitle)}</div>
 <div class="desc">${esc(b.kind)}. By ${esc(b.by)}.</div></div></div>`).join('\n'))
-    .replace(/<details class="box" name="sec"( open)?>\s*<summary>([^<]+)/g, (m, o, t) => m.replace('<details', `<details id="${t.trim().toLowerCase().replace(/\W+/g, '-')}"`)) + '</div>'
+    .replace(/<details class="box" name="sec"( open)?>\s*<summary>([^<]+)/g, (m, o, t) => m.replace('<details', `<details id="${t.trim().toLowerCase().replace(/\W+/g, '-')}"`)) + '</div></div>'
 });
 
 // ---------- research ----------
@@ -174,11 +176,11 @@ page({
   title: `Research themes: fire, member capacity, fatigue, railway bridges, FRP | ${NAME}`,
   desc: 'Research themes and what each paper tries to answer: structures in natural fire, steel properties in fire, member capacity, fatigue, railway bridge life and pultruded FRP.',
   band: splitHeader(ideasSrc)[0],
-  body: '<div class="wrap">\n' + splitHeader(ideasSrc)[1]
+  body: `<div class="wrap tp">\n<nav class="theme-nav" aria-label="Themes">${themes.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('')}</nav>\n<div>` + splitHeader(ideasSrc)[1]
     .replace(/<details id="(\w+)" class="box"|(<h3>How the question arose)(?=<\/h3>)|{{DRAW}}/g, (m, id, h) => { if (id) { now = id; return m; } if (h) return h + share(now); return `<figure class="draw">${figs[now]()}<figcaption>Schematic, not test data.</figcaption></figure>`; })
     .replace(/((?:{{PAPER:[\w-]+}})+)/g, m => [...m.matchAll(/PAPER:([\w-]+)/g)].map(([, s]) => { const p = papers.find(x => x.slug === s); if (!p) throw new Error('no paper ' + s); used.add(s); return `<p class="cite"><span><i>${esc(p.venue)}</i>, ${p.year}</span>${icon('page', p.page + '.html', 'Open the paper: ' + p.title)}</p>`; }).join(''))
     .replace(/{{FIGS:(\w+)}}/g, (_, key) => figures[key].length ? `<div class="figs">${figures[key].map(f => `<figure><img src="${esc(drive(f.src))}" alt="${esc(f.caption)}" loading="lazy"><figcaption>${esc(f.caption)}</figcaption></figure>`).join('')}</div>` : '')
-    .replace(/{{DISCUSS}}/g, () => { const [id, name] = themes[k++]; shortLink(id, name, text(problem(id)), `ideas.html#${id}`); return discuss('idea-' + id, name, `ideas.html#${id}`, 'Discuss this theme'); }) + '</div>'
+    .replace(/{{DISCUSS}}/g, () => { const [id, name] = themes[k++]; shortLink(id, name, text(problem(id)), `ideas.html#${id}`); return discuss('idea-' + id, name, `ideas.html#${id}`, 'Discuss this theme'); }) + '</div></div>'
 });
 
 for (const p of papers) if (p.theme && !used.has(p.slug)) throw new Error('not shown under any theme: ' + p.slug);
