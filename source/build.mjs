@@ -81,7 +81,7 @@ ${band ? `<div class="band">${band}</div>` : ''}
 ${body}
 <script src="${up}assets/config.js"></script>
 <script src="${up}assets/site.js"></script>
-<script type="module" src="${up}assets/comments.js"></script>
+${file === 'index.html' ? '<script src="assets/banner.js"></script>\n' : ''}<script type="module" src="${up}assets/comments.js"></script>
 </body>
 </html>
 `;

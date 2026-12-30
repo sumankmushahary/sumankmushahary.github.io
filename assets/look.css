@@ -137,3 +137,10 @@ footer { border-top:0; font-size:.95rem; }
 }
 @media (max-width:420px) { .themes ul { grid-template-columns:minmax(0,1fr); } }
 @media print { .themes, .bridge { display:none; } .band { color:#000; background:none; } .band * { color:#000 !important; } }
+
+/* moving banner */
+.strip { position:relative; height:300px; } .strip canvas { display:block; width:100%; height:100%; }
+.strip-btn { position:absolute; right:16px; bottom:14px; width:36px; height:36px; display:grid; place-items:center; padding:0; border:1px solid var(--on2); border-radius:var(--r); background:var(--band); color:var(--on); cursor:pointer; }
+.strip-btn svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+@media (max-width:600px) { .strip { height:230px; } .strip-btn { right:10px; bottom:10px; } }
+@media print { .strip { display:none; } }
