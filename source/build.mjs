@@ -159,7 +159,7 @@ page({
     sameAs: ['https://orcid.org/0000-0001-7749-2865', 'https://scholar.google.com/citations?user=LPNoczYAAAAJ', 'https://www.linkedin.com/in/suman-mushahary-85125437/'] } },
   cls: 'home', band: homeHead + bridge(),
   body: `<div class="wrap home-grid">
-<details class="side" open><summary><h2>Research themes</h2></summary><ul>${themes.map(([id]) => `<li><a href="ideas.html#${id}"><b>${themeName[id]}</b>${figs[id]()}</a></li>`).join('')}</ul></details>
+<details class="side" open><summary><h2>Research themes</h2></summary><ul>${themes.map(([id]) => `<li><a href="ideas.html#${id}"><b>${themeName[id]}</b>${figs[id]()}</a></li>`).join('')}</ul><p><a class="more" href="ideas.html">See all research themes →</a></p></details>
 <div class="cv-col">
 ` + homeRest.replace('{{PUBS}}', () => pubs)
     .replace('{{BOOKS}}', () => books.map(b => `<div class="row"><div class="yr">${esc(b.status || b.meta.match(/\d{4}/)[0])}</div><div>
@@ -179,7 +179,7 @@ page({
   band: splitHeader(ideasSrc)[0],
   body: `<div class="wrap tp">\n<nav class="theme-nav" aria-label="Themes">${themes.map(([id, name]) => `<a href="#${id}">${name}</a>`).join('')}</nav>\n<div>` + splitHeader(ideasSrc)[1]
     .replace(/<details id="(\w+)" class="box"|(<h3>How the question arose)(?=<\/h3>)|{{DRAW}}/g, (m, id, h) => { if (id) { now = id; return m; } if (h) return h + share(now); return `<figure class="draw">${figs[now]()}<figcaption>Schematic, not test data.</figcaption></figure>`; })
-    .replace(/((?:{{PAPER:[\w-]+}})+)/g, m => [...m.matchAll(/PAPER:([\w-]+)/g)].map(([, s]) => { const p = papers.find(x => x.slug === s); if (!p) throw new Error('no paper ' + s); used.add(s); return `<p class="cite"><span><i>${esc(p.venue)}</i>, ${p.year}</span>${icon('page', p.page + '.html', 'Open the paper: ' + p.title)}</p>`; }).join(''))
+    .replace(/((?:{{PAPER:[\w-]+}})+)/g, m => [...m.matchAll(/PAPER:([\w-]+)/g)].map(([, s]) => { const p = papers.find(x => x.slug === s); if (!p) throw new Error('no paper ' + s); used.add(s); return `<p class="cite"><span><a href="${p.page}.html"><i>${esc(p.venue)}</i>, ${p.year}</a></span>${icon('page', p.page + '.html', 'Open the paper: ' + p.title)}</p>`; }).join(''))
     .replace(/{{FIGS:(\w+)}}/g, (_, key) => figures[key].length ? `<div class="figs">${figures[key].map(f => `<figure><img src="${esc(drive(f.src))}" alt="${esc(f.caption)}" loading="lazy"><figcaption>${esc(f.caption)}</figcaption></figure>`).join('')}</div>` : '')
     .replace(/{{DISCUSS}}/g, () => { const [id, name] = themes[k++]; shortLink(id, name, text(problem(id)), `ideas.html#${id}`); return discuss('idea-' + id, name, `ideas.html#${id}`, 'Discuss this theme'); }) + '</div></div>'
 });
